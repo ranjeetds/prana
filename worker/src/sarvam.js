@@ -312,3 +312,71 @@ export async function answerVoiceAgent105B(question, workouts, meals, user, apiK
   const data = await resp.json();
   return (data.choices?.[0]?.message?.content || "").trim();
 }
+
+// 11. Sarvam 105B — 4-Week Progressive Overload Plan Builder with Indian Protein Pairings
+export async function generateTrainingPlan105B({ goal, days_per_week, equipment, diet_pref }, apiKey) {
+  const days = Math.max(2, Math.min(7, Number(days_per_week) || 4));
+  const resp = await fetch(`${API_BASE}/v2/chat/completions`, {
+    method: "POST",
+    headers: apiHeaders(apiKey, { "content-type": "application/json" }),
+    body: JSON.stringify({
+      model: "sarvam-105b",
+      temperature: 0.2,
+      reasoning_effort: "low",
+      max_tokens: 2200,
+      response_format: { type: "json_object" },
+      messages: [
+        {
+          role: "system",
+          content: `You are Prana, an elite Indian strength & conditioning coach. Build a structured 4-week progressive overload training plan tailored to Indian kitchens.
+Return STRICT JSON with exact keys:
+{
+  "name": string,
+  "split_type": string (e.g. "Push/Pull/Legs", "Upper/Lower", "Full Body"),
+  "days_per_week": integer,
+  "goal": string,
+  "progression_rule": string (1 crisp sentence on weekly weight/rep progression),
+  "weekly_schedule": [
+    {
+      "day": string (e.g. "Day 1"),
+      "focus": string,
+      "exercises": [{"name": string, "sets": integer, "reps": string, "rest_sec": integer}],
+      "desi_protein_pairing": string (specific Indian post-workout meal with approx protein grams)
+    }
+  ],
+  "recovery_protocol": [string],
+  "summary_en": string (2 crisp sentences summarizing the 4-week block)
+}
+Output ONLY valid JSON.`,
+        },
+        {
+          role: "user",
+          content: `Goal: ${goal || "Lean Muscle & Fat Loss"}\nDays per week: ${days}\nEquipment: ${equipment || "Full Commercial Gym"}\nDiet preference: ${diet_pref || "Indian Vegetarian + Eggs"}`,
+        },
+      ],
+    }),
+  });
+  if (!resp.ok) throw new Error(`Sarvam 105B plan builder failed (${resp.status})`);
+  const data = await resp.json();
+  const content = (data.choices?.[0]?.message?.content || "{}").trim();
+  const cleaned = content.replace(/^```json\s*/i, "").replace(/```$/, "").trim();
+  let parsed = {};
+  try {
+    parsed = JSON.parse(cleaned);
+  } catch {
+    const m = cleaned.match(/\{[\s\S]*\}/);
+    parsed = m ? JSON.parse(m[0]) : {};
+  }
+  return {
+    name: String(parsed.name || `4-Week ${goal || "Lean Muscle"} Plan`).trim(),
+    split_type: String(parsed.split_type || "Push/Pull/Legs").trim(),
+    days_per_week: Math.max(2, Math.min(7, Number(parsed.days_per_week) || days)),
+    goal: String(parsed.goal || goal || "Lean Muscle & Fat Loss").trim(),
+    progression_rule: String(
+      parsed.progression_rule || "Add 2.5 kg to compound lifts once you hit the top of the rep range cleanly."
+    ).trim(),
+    weekly_schedule: Array.isArray(parsed.weekly_schedule) ? parsed.weekly_schedule : [],
+    recovery_protocol: Array.isArray(parsed.recovery_protocol) ? parsed.recovery_protocol : [],
+    summary_en: String(parsed.summary_en || "4-week progressive overload split ready with Indian high-protein pairings.").trim(),
+  };
+}

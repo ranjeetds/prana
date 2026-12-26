@@ -6,3 +6,6 @@ compatibility_date = "2026-12-01"
 binding = "DB"
 database_name = "prana-db"
 database_id = "4a448c48-5ce6-4259-ae48-70d412dc2193"
+
+[assets]
+directory = "./public"

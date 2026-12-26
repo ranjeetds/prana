@@ -1,21 +1,18 @@
 export const PRANA_APP_HTML = `<!DOCTYPE html>
-<html lang="en" class="dark">
+<html lang="en">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover" />
-<title>Prana — AI Gym, Diet &amp; Lab Coach</title>
-<link rel="manifest" href="/manifest.json" />
-<meta name="theme-color" content="#059669" />
-<meta name="apple-mobile-web-app-capable" content="yes" />
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="theme-color" content="#ffffff" />
+<link rel="manifest" href="/manifest.webmanifest" />
+<title>Prana — Minimal Gym &amp; Thali OS</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
 <script src="https://cdn.tailwindcss.com"></script>
-<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+<script src="https://unpkg.com/lucide@latest"></script>
 <script>
 tailwind.config = {
-  darkMode: 'class',
   theme: {
     extend: {
       fontFamily: {
@@ -29,1423 +26,1251 @@ tailwind.config = {
 <style>
   body {
     font-family: 'Inter', system-ui, sans-serif;
-    background: #05080f;
-    color: #f1f5f9;
-    -webkit-tap-highlight-color: transparent;
+    background: #FAFAFA;
+    color: #111827;
   }
+  h1, h2, h3 { letter-spacing: -0.025em; }
   .tabular { font-variant-numeric: tabular-nums; }
+  .nav-btn { color: #4b5563; transition: background 160ms ease-out, color 160ms ease-out, border-color 160ms ease-out; }
+  .nav-btn:hover { background: #f3f4f6; color: #111827; }
+  .nav-btn.active {
+    background: #f0fdfa;
+    color: #0f766e;
+    border-color: #99f6e4;
+    font-weight: 600;
+  }
+  .mob-btn { color: #6b7280; transition: color 160ms ease-out; }
+  .mob-btn.active { color: #0f766e; font-weight: 600; }
+  .tab-panel { animation: pranaFade 180ms ease-out; }
+  @keyframes pranaFade {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
   .card {
-    background: linear-gradient(180deg, rgba(15, 23, 42, 0.78), rgba(9, 13, 24, 0.94));
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.04) inset;
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    box-shadow: 0 1px 2px rgba(17, 24, 39, 0.03);
   }
-  .ring-progress { transition: stroke-dashoffset 0.7s cubic-bezier(0.22, 1, 0.36, 1); }
-  @keyframes micPulse {
-    0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.55); }
-    70% { box-shadow: 0 0 0 18px rgba(16, 185, 129, 0); }
-    100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+  @media print {
+    aside, header, nav, .no-print, #toastStack, #flexModal { display: none !important; }
+    body, main { background: #ffffff !important; padding: 0 !important; }
   }
-  .recording-pulse { animation: micPulse 1.4s infinite; }
-  .safe-bottom { padding-bottom: max(0.5rem, env(safe-area-inset-bottom)); }
-  ::-webkit-scrollbar { width: 6px; height: 6px; }
-  ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.25); border-radius: 999px; }
 </style>
 </head>
-<body class="min-h-screen antialiased selection:bg-emerald-500/30 selection:text-emerald-200">
+<body class="bg-[#FAFAFA] text-[#111827] antialiased">
 
-<div class="min-h-screen lg:flex">
-  <!-- Desktop Sidebar -->
-  <aside class="hidden lg:flex lg:flex-col lg:w-64 lg:fixed lg:inset-y-0 bg-[#070b14] border-r border-white/[0.07] p-4 z-30">
-    <div class="flex items-center justify-between px-2 pb-5 border-b border-white/[0.07]">
-      <a href="/app" class="flex items-center gap-2.5">
-        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-400 to-teal-600 flex items-center justify-center text-slate-950 font-black text-lg shadow-lg shadow-emerald-500/20">प्रा</div>
+<div class="min-h-screen flex flex-col lg:flex-row">
+  <!-- Pure White Desktop Sidebar -->
+  <aside class="hidden lg:flex lg:w-64 bg-white border-r border-gray-200 flex-col shrink-0">
+    <div class="p-5 border-b border-gray-200 flex items-center justify-between">
+      <a href="/" class="flex items-center gap-2.5">
+        <div class="w-8 h-8 rounded-lg bg-[#0F766E] flex items-center justify-center text-white font-bold text-sm">प्र</div>
         <div>
-          <div class="font-extrabold text-base tracking-tight text-white leading-none">Prana</div>
-          <div class="text-[10px] font-mono text-emerald-400 mt-0.5">AI GYM &amp; THALI COACH</div>
+          <div class="font-bold text-gray-900 tracking-tight leading-none text-base">Prana</div>
+          <div class="text-[10px] font-mono uppercase tracking-wider text-[#0F766E] mt-1">Cloud D1 · 10 AI</div>
         </div>
       </a>
     </div>
 
-    <nav class="flex-1 py-4 space-y-1" id="desktopNav">
-      <button type="button" data-tab="today" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold transition text-left">
-        <span class="text-base">⚡</span><span>Today</span>
+    <nav class="flex-1 p-3 space-y-1 text-xs font-medium">
+      <button data-tab="home" class="nav-btn active w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl border border-transparent text-left">
+        <i data-lucide="layout-dashboard" class="w-4 h-4 shrink-0"></i><span>Today &amp; Readiness</span>
       </button>
-      <button type="button" data-tab="thali" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold transition text-left">
-        <span class="text-base">🍛</span><span>Thali AI</span>
+      <button data-tab="gym" class="nav-btn w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl border border-transparent text-left">
+        <i data-lucide="dumbbell" class="w-4 h-4 shrink-0"></i><span>Gym Log &amp; PRs</span>
       </button>
-      <button type="button" data-tab="gym" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold transition text-left">
-        <span class="text-base">🏋️</span><span>Gym Log</span>
+      <button data-tab="thali" class="nav-btn w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl border border-transparent text-left">
+        <i data-lucide="utensils" class="w-4 h-4 shrink-0"></i><span>Thali AI Scanner</span>
       </button>
-      <button type="button" data-tab="coach" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold transition text-left">
-        <span class="text-base">🎧</span><span>Voice Coach</span>
+      <button data-tab="plans" class="nav-btn w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl border border-transparent text-left">
+        <i data-lucide="calendar-range" class="w-4 h-4 shrink-0"></i><span>Plans &amp; Biometrics</span>
       </button>
-      <button type="button" data-tab="flex" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold transition text-left">
-        <span class="text-base">🔥</span><span>Flex Card</span>
+      <button data-tab="coach" class="nav-btn w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl border border-transparent text-left">
+        <i data-lucide="headphones" class="w-4 h-4 shrink-0"></i><span>Voice Coach</span>
+      </button>
+      <button data-tab="bots" class="nav-btn w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl border border-transparent text-left">
+        <i data-lucide="bot" class="w-4 h-4 shrink-0"></i><span>Bots &amp; Channels</span>
+      </button>
+      <button data-tab="exports" class="nav-btn w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl border border-transparent text-left">
+        <i data-lucide="code-2" class="w-4 h-4 shrink-0"></i><span>Exports &amp; API</span>
       </button>
     </nav>
 
-    <div class="pt-4 border-t border-white/[0.07] space-y-3">
+    <div class="p-4 m-3 rounded-xl bg-[#FAFAFA] border border-gray-200 space-y-2.5">
       <div>
-        <label class="block text-[10px] font-mono uppercase text-slate-400 mb-1 px-1">Voice &amp; Brief Language</label>
-        <select id="langDesktop" class="lang-select w-full rounded-xl bg-slate-900 border border-white/10 px-3 py-2 text-xs text-slate-200 focus:border-emerald-400 focus:outline-none"></select>
+        <div id="userName" class="text-xs font-semibold text-gray-900 truncate">Loading...</div>
+        <div id="userEmail" class="text-[11px] text-gray-500 truncate"></div>
       </div>
-      <div class="flex items-center justify-between gap-2 px-1">
-        <div class="min-w-0">
-          <div id="sidebarUserName" class="text-xs font-bold text-white truncate">Lifter</div>
-          <div id="sidebarUserGoal" class="text-[11px] text-slate-400 truncate">Loading targets...</div>
-        </div>
-        <button type="button" id="openGoalsDesktop" class="px-2.5 py-1.5 rounded-lg bg-white/[0.06] hover:bg-white/[0.12] text-[11px] font-semibold text-slate-200 transition">Goals</button>
+      <div class="flex items-center justify-between text-[11px] font-mono text-gray-600">
+        <span>Goal</span>
+        <span id="userGoalBadge" class="text-[#0F766E] font-semibold truncate max-w-[120px]">Hypertrophy</span>
       </div>
-      <button type="button" id="logoutDesktop" class="w-full py-2 rounded-xl bg-white/[0.04] hover:bg-rose-500/15 hover:text-rose-300 border border-white/[0.07] text-xs font-semibold text-slate-400 transition">Sign out</button>
+      <button id="logoutBtn" class="w-full py-1.5 rounded-lg bg-white hover:bg-gray-100 border border-gray-200 text-xs text-gray-700 font-medium transition">Sign Out</button>
     </div>
   </aside>
 
-  <!-- Main Column -->
-  <div class="flex-1 lg:pl-64 flex flex-col min-h-screen">
-    <!-- Mobile Top Bar -->
-    <header class="lg:hidden sticky top-0 z-30 bg-[#05080f]/85 backdrop-blur-xl border-b border-white/[0.07] px-4 h-14 flex items-center justify-between">
-      <div class="flex items-center gap-2">
-        <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-emerald-400 to-teal-600 flex items-center justify-center text-slate-950 font-black text-sm">प्रा</div>
-        <span class="font-extrabold text-base tracking-tight text-white">Prana</span>
+  <!-- Main Workspace -->
+  <div class="flex-1 flex flex-col min-w-0 pb-20 lg:pb-0">
+    <!-- Minimal White Topbar -->
+    <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-gray-200 px-4 sm:px-8 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5">
+        <div class="lg:hidden w-7 h-7 rounded-lg bg-[#0F766E] flex items-center justify-center text-white font-bold text-xs">प्र</div>
+        <div>
+          <h1 id="pageTitle" class="text-sm sm:text-base font-bold text-gray-900">Today &amp; Readiness</h1>
+          <div class="text-[11px] text-gray-500 font-mono">Cloud D1 Synced · 10 Sarvam AI Models</div>
+        </div>
       </div>
+
       <div class="flex items-center gap-2">
-        <span id="mobileStreakPill" class="px-2.5 py-1 rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-300 text-xs font-mono font-bold tabular">🔥 0d</span>
-        <select id="langMobile" class="lang-select rounded-lg bg-slate-900 border border-white/10 px-2 py-1 text-[11px] text-slate-200 max-w-[105px]"></select>
-        <button type="button" id="openGoalsMobile" class="p-1.5 rounded-lg bg-white/[0.06] text-xs" title="Goals">⚙️</button>
+        <select id="langSelect" class="rounded-lg bg-white border border-gray-300 px-2.5 py-1.5 text-xs font-medium text-gray-800 focus:outline-none focus:border-[#0F766E]">
+          <option value="hi-IN">Hindi (हिन्दी)</option>
+          <option value="mr-IN">Marathi (मराठी)</option>
+          <option value="en-IN">English</option>
+          <option value="ta-IN">Tamil (தமிழ்)</option>
+          <option value="te-IN">Telugu (తెలుగు)</option>
+          <option value="bn-IN">Bengali (বাংলা)</option>
+          <option value="gu-IN">Gujarati (ગુજરાતી)</option>
+          <option value="kn-IN">Kannada (ಕನ್ನಡ)</option>
+          <option value="ml-IN">Malayalam (മലയാളം)</option>
+          <option value="pa-IN">Punjabi (ਪੰਜਾਬੀ)</option>
+          <option value="od-IN">Odia (ଓଡ଼ିଆ)</option>
+          <option value="as-IN">Assamese (অসমীয়া)</option>
+          <option value="ur-IN">Urdu (اردو)</option>
+        </select>
+        <button id="openFlexBtn" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#0F766E] hover:bg-[#115E59] text-white text-xs font-semibold transition">
+          <i data-lucide="share-2" class="w-3.5 h-3.5"></i>
+          Flex Card
+        </button>
       </div>
     </header>
 
-    <!-- Content Container -->
-    <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 pt-5 pb-28 lg:pb-12">
-      <!-- Global Toast -->
-      <div id="toast" class="hidden fixed top-16 lg:top-5 right-4 z-50 max-w-sm px-4 py-3 rounded-xl bg-slate-900 border border-emerald-500/40 text-xs font-medium text-emerald-200 shadow-2xl"></div>
+    <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-8 py-6 space-y-6">
 
-      <!-- TAB 1: TODAY -->
-      <section id="tab-today" class="tab-panel space-y-5">
-        <div class="flex flex-wrap items-center justify-between gap-3">
-          <div>
-            <div class="text-[11px] font-mono uppercase tracking-widest text-emerald-400" id="todayDateLabel">TODAY</div>
-            <h1 class="text-2xl sm:text-3xl font-black tracking-tight text-white" id="todayGreeting">Namaste, Lifter</h1>
-          </div>
-          <div class="flex items-center gap-2">
-            <div id="desktopStreakBadge" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-300 text-xs font-mono font-bold tabular">🔥 0-day streak</div>
-            <button type="button" data-jump="thali" class="px-3 py-1.5 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-slate-950 text-xs font-extrabold transition">+ Scan Thali</button>
-            <button type="button" data-jump="gym" class="px-3 py-1.5 rounded-xl bg-white/[0.07] hover:bg-white/[0.12] text-white border border-white/10 text-xs font-semibold transition">🎙️ Log Set</button>
-          </div>
-        </div>
-
-        <!-- Readiness + Macro Rings -->
-        <div class="grid md:grid-cols-12 gap-4">
-          <!-- Whoop-style Readiness Gauge -->
-          <div class="md:col-span-5 card rounded-3xl p-5 flex items-center gap-5">
-            <div class="relative w-28 h-28 shrink-0">
-              <svg class="w-28 h-28 -rotate-90" viewBox="0 0 120 120">
-                <circle cx="60" cy="60" r="50" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="10"></circle>
-                <circle id="readinessRing" cx="60" cy="60" r="50" fill="none" stroke="#10b981" stroke-width="10" stroke-linecap="round" stroke-dasharray="314.16" stroke-dashoffset="314.16" class="ring-progress"></circle>
+      <!-- TAB 1: TODAY & READINESS -->
+      <section id="tab-home" class="tab-panel space-y-6">
+        <!-- Readiness & Macro Rings -->
+        <div class="grid md:grid-cols-3 gap-4">
+          <!-- Readiness Ring -->
+          <div class="card rounded-2xl p-5 flex items-center gap-4">
+            <div class="relative w-20 h-20 shrink-0">
+              <svg viewBox="0 0 80 80" class="w-20 h-20 -rotate-90">
+                <circle cx="40" cy="40" r="34" fill="none" stroke="#E5E7EB" stroke-width="6" />
+                <circle id="readinessRing" cx="40" cy="40" r="34" fill="none" stroke="#0F766E" stroke-width="6" stroke-linecap="round" stroke-dasharray="213.6" stroke-dashoffset="42" />
               </svg>
               <div class="absolute inset-0 flex flex-col items-center justify-center">
-                <span id="readinessValue" class="font-mono text-2xl font-black text-white tabular">--</span>
-                <span class="text-[9px] font-mono uppercase tracking-wider text-emerald-400">PRANA</span>
+                <span id="readinessScore" class="font-mono text-lg font-bold text-gray-900 tabular">--</span>
+                <span class="text-[9px] font-mono text-gray-500 uppercase">Prism</span>
               </div>
             </div>
-            <div class="space-y-1.5 min-w-0">
-              <div class="text-[10px] font-mono uppercase tracking-wider text-slate-400">Sarvam Prism Readiness</div>
-              <div id="readinessTitle" class="text-base font-extrabold text-white">Primed to Push</div>
-              <p id="readinessSub" class="text-xs text-slate-400 leading-relaxed">Scored from overload, injury &amp; protein signals.</p>
-              <div id="readinessPills" class="flex flex-wrap gap-1.5 pt-1"></div>
+            <div>
+              <div class="text-[11px] font-mono uppercase tracking-wider text-[#0F766E]">Readiness Score</div>
+              <div id="readinessStatus" class="text-sm font-semibold text-gray-900 mt-0.5">Prime to Lift</div>
+              <p id="readinessNote" class="text-xs text-gray-500 mt-1">Calibrated from sleep, volume, and protein intake.</p>
             </div>
           </div>
 
-          <!-- Daily Protein & Calorie Progress Rings -->
-          <div class="md:col-span-7 card rounded-3xl p-5 grid grid-cols-2 gap-4 items-center">
-            <div class="flex items-center gap-3.5">
-              <div class="relative w-20 h-20 shrink-0">
-                <svg class="w-20 h-20 -rotate-90" viewBox="0 0 100 100">
-                  <circle cx="50" cy="50" r="40" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="9"></circle>
-                  <circle id="proteinRing" cx="50" cy="50" r="40" fill="none" stroke="#34d399" stroke-width="9" stroke-linecap="round" stroke-dasharray="251.33" stroke-dashoffset="251.33" class="ring-progress"></circle>
-                </svg>
-                <div class="absolute inset-0 flex items-center justify-center font-mono text-xs font-bold text-emerald-300 tabular" id="proteinPct">0%</div>
-              </div>
-              <div class="min-w-0">
-                <div class="text-[10px] font-mono uppercase text-slate-400">Protein</div>
-                <div id="proteinVal" class="font-mono text-lg font-extrabold text-white tabular">0g</div>
-                <div id="proteinTarget" class="text-[11px] text-slate-400 tabular">/ 110g goal</div>
+          <!-- Protein Ring -->
+          <div class="card rounded-2xl p-5 flex items-center gap-4">
+            <div class="relative w-20 h-20 shrink-0">
+              <svg viewBox="0 0 80 80" class="w-20 h-20 -rotate-90">
+                <circle cx="40" cy="40" r="34" fill="none" stroke="#E5E7EB" stroke-width="6" />
+                <circle id="proteinRing" cx="40" cy="40" r="34" fill="none" stroke="#0F766E" stroke-width="6" stroke-linecap="round" stroke-dasharray="213.6" stroke-dashoffset="100" />
+              </svg>
+              <div class="absolute inset-0 flex flex-col items-center justify-center">
+                <span id="proteinVal" class="font-mono text-base font-bold text-gray-900 tabular">0g</span>
+                <span class="text-[9px] font-mono text-gray-500 uppercase">Protein</span>
               </div>
             </div>
+            <div>
+              <div class="text-[11px] font-mono uppercase tracking-wider text-gray-500">Daily Protein</div>
+              <div id="proteinTargetLabel" class="text-sm font-semibold text-gray-900 mt-0.5 tabular">0g / 140g</div>
+              <p class="text-xs text-gray-500 mt-1">Indian dal, paneer, eggs, chicken &amp; whey tracked.</p>
+            </div>
+          </div>
 
-            <div class="flex items-center gap-3.5">
-              <div class="relative w-20 h-20 shrink-0">
-                <svg class="w-20 h-20 -rotate-90" viewBox="0 0 100 100">
-                  <circle cx="50" cy="50" r="40" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="9"></circle>
-                  <circle id="calRing" cx="50" cy="50" r="40" fill="none" stroke="#06b6d4" stroke-width="9" stroke-linecap="round" stroke-dasharray="251.33" stroke-dashoffset="251.33" class="ring-progress"></circle>
-                </svg>
-                <div class="absolute inset-0 flex items-center justify-center font-mono text-xs font-bold text-cyan-300 tabular" id="calPct">0%</div>
-              </div>
-              <div class="min-w-0">
-                <div class="text-[10px] font-mono uppercase text-slate-400">Calories</div>
-                <div id="calVal" class="font-mono text-lg font-extrabold text-white tabular">0</div>
-                <div id="calTarget" class="text-[11px] text-slate-400 tabular">/ 2100 kcal</div>
+          <!-- Calorie Ring -->
+          <div class="card rounded-2xl p-5 flex items-center gap-4">
+            <div class="relative w-20 h-20 shrink-0">
+              <svg viewBox="0 0 80 80" class="w-20 h-20 -rotate-90">
+                <circle cx="40" cy="40" r="34" fill="none" stroke="#E5E7EB" stroke-width="6" />
+                <circle id="calorieRing" cx="40" cy="40" r="34" fill="none" stroke="#111827" stroke-width="6" stroke-linecap="round" stroke-dasharray="213.6" stroke-dashoffset="110" />
+              </svg>
+              <div class="absolute inset-0 flex flex-col items-center justify-center">
+                <span id="calVal" class="font-mono text-sm font-bold text-gray-900 tabular">0</span>
+                <span class="text-[9px] font-mono text-gray-500 uppercase">kcal</span>
               </div>
             </div>
-
-            <div class="col-span-2 grid grid-cols-2 gap-3 pt-2 border-t border-white/[0.06] text-xs">
-              <div class="flex items-center justify-between bg-white/[0.03] rounded-xl px-3 py-2">
-                <span class="text-slate-400">Carbs</span>
-                <span id="carbsVal" class="font-mono font-bold text-white tabular">0g</span>
-              </div>
-              <div class="flex items-center justify-between bg-white/[0.03] rounded-xl px-3 py-2">
-                <span class="text-slate-400">Fat</span>
-                <span id="fatVal" class="font-mono font-bold text-white tabular">0g</span>
+            <div>
+              <div class="text-[11px] font-mono uppercase tracking-wider text-gray-500">Daily Energy</div>
+              <div id="calTargetLabel" class="text-sm font-semibold text-gray-900 mt-0.5 tabular">0 / 2,200 kcal</div>
+              <div class="flex items-center gap-2 mt-1.5">
+                <button id="mobileFlexBtn" class="sm:hidden text-[11px] font-semibold text-[#0F766E] underline">Share Flex Card</button>
+                <span id="volumeLabel" class="text-xs font-mono text-gray-500 tabular">0 kg volume</span>
               </div>
             </div>
           </div>
         </div>
 
-        <!-- Semantic Search Bar (EmbeddingGemma 2) -->
-        <div class="card rounded-2xl p-4 space-y-3">
+        <!-- Semantic Training & Meal Search (EmbedGemma 2) -->
+        <div class="card rounded-2xl p-5 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <div class="text-[11px] font-mono uppercase tracking-wider text-[#0F766E]">EmbedGemma 2 Semantic Search</div>
+              <h2 class="text-sm font-bold text-gray-900">Search workouts &amp; Indian meals by meaning</h2>
+            </div>
+          </div>
           <form id="searchForm" class="flex gap-2">
-            <input id="searchInput" type="text" placeholder="Semantic search logs (e.g. 'shoulder pain', 'high protein lunch', 'squat')..." class="flex-1 rounded-xl bg-slate-950/90 border border-white/10 focus:border-emerald-400 focus:outline-none px-3.5 py-2.5 text-xs sm:text-sm text-white placeholder:text-slate-500" />
-            <button type="submit" class="px-4 py-2.5 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-slate-950 font-bold text-xs transition shrink-0">Search AI</button>
+            <input id="searchInput" placeholder="e.g. heavy chest PRs, high protein vegetarian lunch, leg day..." class="flex-1 rounded-xl bg-white border border-gray-300 focus:border-[#0F766E] focus:outline-none px-3.5 py-2 text-xs text-gray-900" />
+            <button type="submit" class="px-4 py-2 rounded-xl bg-[#0F766E] hover:bg-[#115E59] text-white text-xs font-semibold transition">Search</button>
           </form>
-          <div id="searchResults" class="hidden space-y-1.5"></div>
+          <div id="searchResults" class="hidden space-y-2 pt-1 text-xs"></div>
         </div>
 
-        <!-- Chart + Recent Activity -->
-        <div class="grid lg:grid-cols-12 gap-4">
-          <div class="lg:col-span-5 card rounded-3xl p-5 space-y-3">
+        <!-- Recent Workouts + Recent Meals -->
+        <div class="grid lg:grid-cols-2 gap-5">
+          <div class="card rounded-2xl p-5 space-y-3">
             <div class="flex items-center justify-between">
-              <h2 class="text-sm font-bold text-white">Protein &amp; Burn Trend</h2>
-              <span class="text-[10px] font-mono text-slate-400">RECENT LOGS</span>
+              <h3 class="text-sm font-bold text-gray-900">Recent Sets &amp; PRs</h3>
+              <button data-jump="gym" class="text-xs font-semibold text-[#0F766E] hover:underline">+ Log Set</button>
             </div>
-            <div class="h-48"><canvas id="macroChart"></canvas></div>
+            <div id="homeWorkoutsList" class="space-y-2 text-xs"></div>
           </div>
 
-          <div class="lg:col-span-7 grid sm:grid-cols-2 gap-4">
-            <div class="card rounded-3xl p-5 space-y-3">
-              <div class="flex items-center justify-between">
-                <h2 class="text-sm font-bold text-white">Recent Workouts</h2>
-                <button type="button" data-jump="gym" class="text-[11px] font-semibold text-emerald-400 hover:text-emerald-300">Log new →</button>
-              </div>
-              <div id="todayWorkoutsList" class="space-y-2.5 text-xs"></div>
+          <div class="card rounded-2xl p-5 space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 class="text-sm font-bold text-gray-900">Recent Thali &amp; Meal Scans</h3>
+              <button data-jump="thali" class="text-xs font-semibold text-[#0F766E] hover:underline">+ Scan Thali</button>
             </div>
-            <div class="card rounded-3xl p-5 space-y-3">
-              <div class="flex items-center justify-between">
-                <h2 class="text-sm font-bold text-white">Recent Meals &amp; Labs</h2>
-                <button type="button" data-jump="thali" class="text-[11px] font-semibold text-emerald-400 hover:text-emerald-300">Scan new →</button>
-              </div>
-              <div id="todayMealsList" class="space-y-2.5 text-xs"></div>
-            </div>
+            <div id="homeMealsList" class="space-y-2 text-xs"></div>
           </div>
         </div>
       </section>
 
-      <!-- TAB 2: THALI AI -->
-      <section id="tab-thali" class="tab-panel hidden space-y-5">
-        <div>
-          <div class="text-[11px] font-mono uppercase tracking-widest text-cyan-400">Gemma 4 Vision · Document AI · Sarvam Prism</div>
-          <h1 class="text-2xl font-black tracking-tight text-white">Thali AI &amp; Lab Report Scanner</h1>
-          <p class="text-xs text-slate-400 mt-0.5">Snap any Indian plate, packaged nutrition label, or Vitamin D / B12 / HbA1c lab PDF.</p>
-        </div>
-
+      <!-- TAB 2: GYM LOG & PRs -->
+      <section id="tab-gym" class="tab-panel hidden space-y-6">
         <div class="grid lg:grid-cols-12 gap-5">
-          <form id="mealForm" class="lg:col-span-6 card rounded-3xl p-5 space-y-4">
-            <div class="grid grid-cols-2 gap-2">
-              <label class="cursor-pointer flex flex-col items-center justify-center gap-1.5 p-4 rounded-2xl bg-slate-950/90 border border-dashed border-emerald-500/40 hover:border-emerald-400 transition text-center">
-                <span class="text-2xl">📸</span>
-                <span class="text-xs font-bold text-white">Thali / Meal Photo</span>
-                <span class="text-[10px] text-slate-400">Gemma 4 Vision</span>
-                <input id="mealImageInput" type="file" accept="image/*" capture="environment" class="hidden" />
-              </label>
-              <label class="cursor-pointer flex flex-col items-center justify-center gap-1.5 p-4 rounded-2xl bg-slate-950/90 border border-dashed border-cyan-500/40 hover:border-cyan-400 transition text-center">
-                <span class="text-2xl">🧪</span>
-                <span class="text-xs font-bold text-white">Lab PDF / Label</span>
-                <span class="text-[10px] text-slate-400">Sarvam Document AI</span>
-                <input id="mealDocInput" type="file" accept="image/*,application/pdf" class="hidden" />
-              </label>
+          <div class="lg:col-span-7 card rounded-2xl p-5 space-y-4">
+            <div class="flex items-center justify-between">
+              <div>
+                <div class="text-[11px] font-mono uppercase tracking-wider text-[#0F766E]">Saaras v4 + Sarvam 105B</div>
+                <h2 class="text-base font-bold text-gray-900">Hands-Free Voice &amp; Text Gym Logger</h2>
+              </div>
+              <button id="gymVoiceBtn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-teal-50 hover:bg-teal-100 border border-teal-200 text-[#0F766E] text-xs font-semibold transition">
+                <i data-lucide="mic" class="w-3.5 h-3.5"></i>
+                <span id="gymVoiceLabel">Dictate Set</span>
+              </button>
             </div>
 
-            <div id="mealFilePreview" class="hidden p-3 rounded-xl bg-white/[0.04] border border-white/10 flex items-center justify-between gap-3">
-              <div class="flex items-center gap-3 min-w-0">
-                <img id="mealThumb" class="hidden w-12 h-12 rounded-lg object-cover border border-white/10" alt="Meal preview" />
-                <div class="min-w-0">
-                  <div id="mealFileName" class="text-xs font-semibold text-white truncate"></div>
-                  <div id="mealFileType" class="text-[10px] font-mono text-emerald-400"></div>
-                </div>
+            <form id="gymLogForm" class="space-y-3">
+              <textarea id="gymTextInput" rows="3" placeholder="e.g. Bench press 80kg 3 sets of 8 reps, RPE 8, felt strong on the last set..." class="w-full rounded-xl bg-white border border-gray-300 focus:border-[#0F766E] focus:outline-none p-3.5 text-xs text-gray-900"></textarea>
+              <div class="flex flex-wrap gap-2">
+                <button type="button" class="gym-chip px-2.5 py-1 rounded-lg bg-[#FAFAFA] hover:bg-gray-100 border border-gray-200 text-[11px] text-gray-700" data-text="Bench press 85kg 3 sets 6 reps">Bench 85kg 3×6</button>
+                <button type="button" class="gym-chip px-2.5 py-1 rounded-lg bg-[#FAFAFA] hover:bg-gray-100 border border-gray-200 text-[11px] text-gray-700" data-text="Barbell squat 110kg 4 sets 5 reps">Squat 110kg 4×5</button>
+                <button type="button" class="gym-chip px-2.5 py-1 rounded-lg bg-[#FAFAFA] hover:bg-gray-100 border border-gray-200 text-[11px] text-gray-700" data-text="Romanian deadlift 90kg 3 sets 10 reps">RDL 90kg 3×10</button>
               </div>
-              <button type="button" id="clearMealFiles" class="text-xs text-rose-400 hover:text-rose-300 font-semibold px-2">Clear</button>
-            </div>
-
-            <div class="space-y-2">
-              <div class="flex items-center justify-between">
-                <label class="text-xs font-semibold text-slate-300">Describe meal or speak in your language</label>
-                <button type="button" id="mealMicBtn" class="px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/35 text-emerald-300 text-[11px] font-semibold transition">🎙️ Speak Meal</button>
-              </div>
-              <textarea id="mealText" rows="3" placeholder="e.g. 2 boiled eggs, 1 bowl kanda poha, masala chai with 1 tsp sugar..." class="w-full rounded-xl bg-slate-950/90 border border-white/10 focus:border-emerald-400 focus:outline-none p-3 text-xs sm:text-sm text-white placeholder:text-slate-500"></textarea>
-              <div class="flex flex-wrap gap-1.5">
-                <button type="button" class="meal-chip px-2.5 py-1 rounded-full bg-white/[0.05] hover:bg-white/[0.1] text-[11px] text-slate-300" data-text="150g paneer bhurji, 2 multigrain rotis, 1 katori dahi">Paneer + 2 Roti</button>
-                <button type="button" class="meal-chip px-2.5 py-1 rounded-full bg-white/[0.05] hover:bg-white/[0.1] text-[11px] text-slate-300" data-text="1 plate chicken biryani with raita and 2 boiled eggs">Chicken Biryani</button>
-                <button type="button" class="meal-chip px-2.5 py-1 rounded-full bg-white/[0.05] hover:bg-white/[0.1] text-[11px] text-slate-300" data-text="Blood test report: Vitamin D 14 ng/mL, Vitamin B12 185 pg/mL, HbA1c 5.8%">Lab: Vit D/B12</button>
-              </div>
-            </div>
-
-            <div class="flex items-center justify-between pt-1">
-              <label class="inline-flex items-center gap-2 text-xs text-slate-300 cursor-pointer">
-                <input id="mealAudioToggle" type="checkbox" checked class="accent-emerald-400 w-4 h-4 rounded" />
-                <span>Speak brief (Bulbul v3)</span>
-              </label>
-              <button id="mealSubmitBtn" type="submit" class="px-5 py-2.5 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-slate-950 font-extrabold text-xs sm:text-sm transition shadow-lg shadow-emerald-500/20">Scan &amp; Score →</button>
-            </div>
-          </form>
-
-          <!-- Meal Result + History -->
-          <div class="lg:col-span-6 space-y-4">
-            <div id="mealResultCard" class="hidden card rounded-3xl p-5 space-y-3 border-emerald-500/30"></div>
-            <div class="card rounded-3xl p-5 space-y-3">
-              <h2 class="text-sm font-bold text-white">Logged Meals &amp; Scans</h2>
-              <div id="mealsHistoryList" class="space-y-2.5 text-xs"></div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- TAB 3: GYM LOG -->
-      <section id="tab-gym" class="tab-panel hidden space-y-5">
-        <div class="flex flex-wrap items-center justify-between gap-3">
-          <div>
-            <div class="text-[11px] font-mono uppercase tracking-widest text-emerald-400">Saaras v4 · Sarvam 105B · PR Detector</div>
-            <h1 class="text-2xl font-black tracking-tight text-white">Hands-Free Gym Set Logger</h1>
-          </div>
-        </div>
-
-        <div class="grid lg:grid-cols-12 gap-5">
-          <!-- Voice Logger + Rest Timer -->
-          <div class="lg:col-span-6 space-y-4">
-            <form id="workoutForm" class="card rounded-3xl p-5 space-y-4">
-              <div class="flex flex-col items-center justify-center py-3 space-y-2.5">
-                <button type="button" id="workoutMicBtn" class="w-20 h-20 rounded-full bg-gradient-to-br from-emerald-400 to-teal-500 hover:from-emerald-300 hover:to-teal-400 text-slate-950 flex flex-col items-center justify-center shadow-xl shadow-emerald-500/25 transition">
-                  <span id="workoutMicIcon" class="text-2xl">🎙️</span>
-                  <span id="workoutMicText" class="text-[10px] font-mono font-bold uppercase">Tap</span>
-                </button>
-                <div id="workoutMicStatus" class="text-xs text-slate-400 font-mono">Speak sets in Hindi, Marathi, Tamil or Hinglish</div>
-              </div>
-
-              <textarea id="workoutText" rows="3" placeholder="e.g. Bench press 3 sets 10 reps 65kg, incline dumbbell 3x12 22.5kg, lateral raises 3x15 10kg..." class="w-full rounded-xl bg-slate-950/90 border border-white/10 focus:border-emerald-400 focus:outline-none p-3 text-xs sm:text-sm text-white placeholder:text-slate-500"></textarea>
-
-              <div class="flex flex-wrap gap-1.5">
-                <button type="button" class="wk-chip px-2.5 py-1 rounded-full bg-white/[0.05] hover:bg-white/[0.1] text-[11px] text-slate-300" data-text="Bench press 3 sets 10 reps 65kg, incline dumbbell 3x12 22kg, shoulder thoda tight hai">Push PR (Hinglish)</button>
-                <button type="button" class="wk-chip px-2.5 py-1 rounded-full bg-white/[0.05] hover:bg-white/[0.1] text-[11px] text-slate-300" data-text="Barbell squat 4 sets 8 reps 80kg, Romanian deadlift 3x10 65kg, calf raises 3x15">Leg Day PR</button>
-                <button type="button" class="wk-chip px-2.5 py-1 rounded-full bg-white/[0.05] hover:bg-white/[0.1] text-[11px] text-slate-300" data-text="Aaj pull day kela: pullups 4x8, barbell row 3x10 55kg, bicep curls 3x12 12.5kg">Pull Day (Marathi)</button>
-              </div>
-
-              <div class="flex items-center justify-between pt-1">
-                <label class="inline-flex items-center gap-2 text-xs text-slate-300 cursor-pointer">
-                  <input id="workoutAudioToggle" type="checkbox" checked class="accent-emerald-400 w-4 h-4 rounded" />
-                  <span>Headphone brief (Bulbul v3)</span>
-                </label>
-                <button id="workoutSubmitBtn" type="submit" class="px-5 py-2.5 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-slate-950 font-extrabold text-xs sm:text-sm transition shadow-lg shadow-emerald-500/20">Log Workout →</button>
-              </div>
+              <button id="gymSubmitBtn" type="submit" class="px-5 py-2.5 rounded-xl bg-[#0F766E] hover:bg-[#115E59] text-white text-xs font-semibold transition">Log Workout &amp; Check PR</button>
             </form>
 
-            <!-- Built-in Rest Timer -->
-            <div class="card rounded-3xl p-5 flex items-center justify-between gap-4">
-              <div class="space-y-2">
-                <div class="text-[10px] font-mono uppercase tracking-wider text-emerald-400">Between-Set Rest Timer</div>
-                <div id="restTimerDisplay" class="font-mono text-3xl font-black text-white tabular">01:30</div>
-                <div class="flex flex-wrap gap-1.5">
-                  <button type="button" class="rest-preset px-2.5 py-1 rounded-lg bg-white/[0.07] hover:bg-emerald-400 hover:text-slate-950 text-xs font-mono font-bold transition" data-sec="60">60s</button>
-                  <button type="button" class="rest-preset px-2.5 py-1 rounded-lg bg-white/[0.07] hover:bg-emerald-400 hover:text-slate-950 text-xs font-mono font-bold transition" data-sec="90">90s</button>
-                  <button type="button" class="rest-preset px-2.5 py-1 rounded-lg bg-white/[0.07] hover:bg-emerald-400 hover:text-slate-950 text-xs font-mono font-bold transition" data-sec="120">120s</button>
-                  <button type="button" id="restStopBtn" class="px-2.5 py-1 rounded-lg bg-rose-500/15 text-rose-300 text-xs font-mono font-bold">Reset</button>
-                </div>
-              </div>
-              <div class="relative w-20 h-20 shrink-0">
-                <svg class="w-20 h-20 -rotate-90" viewBox="0 0 100 100">
-                  <circle cx="50" cy="50" r="40" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="8"></circle>
-                  <circle id="restRing" cx="50" cy="50" r="40" fill="none" stroke="#10b981" stroke-width="8" stroke-linecap="round" stroke-dasharray="251.33" stroke-dashoffset="0" class="ring-progress"></circle>
-                </svg>
-                <div class="absolute inset-0 flex items-center justify-center text-lg">⏱️</div>
-              </div>
-            </div>
+            <div id="gymFeedbackBox" class="hidden p-4 rounded-xl bg-teal-50 border border-teal-200 text-xs text-gray-800 space-y-2"></div>
           </div>
 
-          <!-- Workout Result + History -->
-          <div class="lg:col-span-6 space-y-4">
-            <div id="workoutResultCard" class="hidden card rounded-3xl p-5 space-y-3 border-emerald-500/30"></div>
-            <div class="card rounded-3xl p-5 space-y-3">
-              <div class="flex items-center justify-between">
-                <h2 class="text-sm font-bold text-white">Workout History &amp; 🏆 PRs</h2>
-                <span id="prCountBadge" class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-amber-400/15 text-amber-300">0 PRs</span>
-              </div>
-              <div id="workoutsHistoryList" class="space-y-3 text-xs"></div>
+          <!-- Minimal Rest Timer -->
+          <div class="lg:col-span-5 card rounded-2xl p-5 flex flex-col justify-between space-y-4">
+            <div>
+              <div class="text-[11px] font-mono uppercase tracking-wider text-gray-500">Between-Set Recovery</div>
+              <h3 class="text-base font-bold text-gray-900">Rest Timer</h3>
+            </div>
+            <div class="text-center py-4 bg-[#FAFAFA] rounded-2xl border border-gray-200">
+              <div id="restTimerDisplay" class="font-mono text-4xl font-bold text-gray-900 tabular">01:30</div>
+              <div id="restTimerState" class="text-[11px] font-mono text-gray-500 mt-1">Ready</div>
+            </div>
+            <div class="grid grid-cols-3 gap-2 text-xs font-mono">
+              <button type="button" data-rest="60" class="rest-preset py-2 rounded-xl bg-[#FAFAFA] hover:bg-gray-100 border border-gray-200 text-gray-800">60s</button>
+              <button type="button" data-rest="90" class="rest-preset py-2 rounded-xl bg-teal-50 border border-teal-200 text-[#0F766E] font-semibold">90s</button>
+              <button type="button" data-rest="120" class="rest-preset py-2 rounded-xl bg-[#FAFAFA] hover:bg-gray-100 border border-gray-200 text-gray-800">120s</button>
+            </div>
+            <div class="flex gap-2">
+              <button id="restStartBtn" type="button" class="flex-1 py-2 rounded-xl bg-[#0F766E] hover:bg-[#115E59] text-white text-xs font-semibold transition">Start</button>
+              <button id="restResetBtn" type="button" class="px-4 py-2 rounded-xl bg-gray-100 hover:bg-gray-200 text-gray-800 text-xs font-semibold transition">Reset</button>
             </div>
           </div>
+        </div>
+
+        <div class="card rounded-2xl p-5 space-y-3">
+          <h3 class="text-sm font-bold text-gray-900">Workout History &amp; Personal Records</h3>
+          <div id="gymHistoryList" class="space-y-2 text-xs"></div>
         </div>
       </section>
 
-      <!-- TAB 4: VOICE COACH -->
-      <section id="tab-coach" class="tab-panel hidden space-y-4">
-        <div class="flex items-center justify-between">
-          <div>
-            <div class="text-[11px] font-mono uppercase tracking-widest text-emerald-400">Sarvam 105B Conversations · Bulbul v3</div>
-            <h1 class="text-2xl font-black tracking-tight text-white">Headphone Voice Coach</h1>
+      <!-- TAB 3: THALI AI SCANNER -->
+      <section id="tab-thali" class="tab-panel hidden space-y-6">
+        <!-- Sunlit Editorial Thali Banner -->
+        <div class="card rounded-2xl overflow-hidden grid md:grid-cols-12">
+          <div class="md:col-span-5">
+            <img src="/assets/prana-thali.jpg" alt="Sunlit Indian Thali Macro Scanner" class="w-full h-full min-h-[190px] object-cover" />
           </div>
-          <button type="button" id="coachMicBtn" class="px-4 py-2.5 rounded-full bg-emerald-400 hover:bg-emerald-300 text-slate-950 font-extrabold text-xs flex items-center gap-2 shadow-lg shadow-emerald-500/20 transition">
-            <span>🎙️</span><span id="coachMicLabel">Talk to Coach</span>
-          </button>
+          <div class="md:col-span-7 p-6 flex flex-col justify-center space-y-2.5">
+            <div class="text-[11px] font-mono uppercase tracking-wider text-[#0F766E]">Gemma 4 Vision + Document AI</div>
+            <h2 class="text-lg font-bold text-gray-900">Indian Thali Photo &amp; Diet PDF Macro Scanner</h2>
+            <p class="text-xs text-gray-600 leading-relaxed">
+              Upload any photo of a home thali, tiffin box, protein shake, or restaurant meal — or attach a nutritionist PDF. Prana estimates calories, protein, carbs, and fat for every Indian dish and saves directly to Cloud D1.
+            </p>
+          </div>
         </div>
 
-        <div class="card rounded-3xl p-4 sm:p-5 flex flex-col h-[62vh] min-h-[420px]">
-          <div id="coachMessages" class="flex-1 overflow-y-auto space-y-3 pr-1"></div>
+        <div class="card rounded-2xl p-5 space-y-4">
+          <form id="thaliForm" class="space-y-4">
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-medium text-gray-700 mb-1.5">Thali Photo or Diet PDF</label>
+                <input id="thaliFileInput" type="file" accept="image/*,.pdf" class="w-full rounded-xl bg-white border border-gray-300 px-3 py-2 text-xs text-gray-700" />
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-gray-700 mb-1.5">Or Describe Your Meal</label>
+                <input id="thaliTextInput" placeholder="e.g. 200g paneer bhurji, 2 phulka roti, 1 bowl dal, curd" class="w-full rounded-xl bg-white border border-gray-300 focus:border-[#0F766E] focus:outline-none px-3.5 py-2 text-xs text-gray-900" />
+              </div>
+            </div>
+            <button id="thaliSubmitBtn" type="submit" class="px-5 py-2.5 rounded-xl bg-[#0F766E] hover:bg-[#115E59] text-white text-xs font-semibold transition">Scan Thali Macros</button>
+          </form>
+          <div id="thaliResultBox" class="hidden p-4 rounded-xl bg-teal-50 border border-teal-200 text-xs text-gray-800 space-y-2"></div>
+        </div>
 
-          <div class="flex flex-wrap gap-1.5 py-2.5 border-t border-white/[0.06] mt-2">
-            <button type="button" class="coach-chip px-2.5 py-1 rounded-full bg-white/[0.05] hover:bg-white/[0.1] text-[11px] text-slate-300" data-q="Aaj kitna protein bacha hai aur dinner mein kya khaaun?">Protein left today?</button>
-            <button type="button" class="coach-chip px-2.5 py-1 rounded-full bg-white/[0.05] hover:bg-white/[0.1] text-[11px] text-slate-300" data-q="Should I increase bench press weight in my next push session?">Next bench weight?</button>
-            <button type="button" class="coach-chip px-2.5 py-1 rounded-full bg-white/[0.05] hover:bg-white/[0.1] text-[11px] text-slate-300" data-q="Give me a 35g veg Indian post-workout meal under 450 kcal">35g veg dinner idea</button>
+        <div class="card rounded-2xl p-5 space-y-3">
+          <h3 class="text-sm font-bold text-gray-900">Logged Meals &amp; Macros</h3>
+          <div id="thaliHistoryList" class="space-y-2 text-xs"></div>
+        </div>
+      </section>
+
+      <!-- TAB 4: PLANS & BIOMETRICS (NEW BAKU BHAU ROUTES) -->
+      <section id="tab-plans" class="tab-panel hidden space-y-6">
+        <div class="grid lg:grid-cols-12 gap-5">
+          <!-- AI 4-Week Split Generator -->
+          <div class="lg:col-span-7 card rounded-2xl p-5 space-y-4">
+            <div>
+              <div class="text-[11px] font-mono uppercase tracking-wider text-[#0F766E]">Sarvam 105B + Mayura</div>
+              <h2 class="text-base font-bold text-gray-900">AI 4-Week Progressive Overload Split Generator</h2>
+              <p class="text-xs text-gray-500 mt-0.5">Generates a personalized split, progression rule, and Indian recovery protocol saved to Cloud D1.</p>
+            </div>
+            <form id="planGenForm" class="grid sm:grid-cols-2 gap-3 text-xs">
+              <div>
+                <label class="block text-gray-700 font-medium mb-1">Training Goal</label>
+                <input id="planGoal" value="Lean Muscle & Fat Loss" required class="w-full rounded-xl bg-white border border-gray-300 px-3 py-2 text-gray-900 focus:border-[#0F766E] focus:outline-none" />
+              </div>
+              <div>
+                <label class="block text-gray-700 font-medium mb-1">Days / Week</label>
+                <select id="planDays" class="w-full rounded-xl bg-white border border-gray-300 px-3 py-2 text-gray-900">
+                  <option value="3">3 Days / Week</option>
+                  <option value="4" selected>4 Days / Week</option>
+                  <option value="5">5 Days / Week</option>
+                  <option value="6">6 Days / Week</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-gray-700 font-medium mb-1">Equipment</label>
+                <input id="planEquip" value="Full Commercial Gym" class="w-full rounded-xl bg-white border border-gray-300 px-3 py-2 text-gray-900 focus:border-[#0F766E] focus:outline-none" />
+              </div>
+              <div>
+                <label class="block text-gray-700 font-medium mb-1">Indian Diet Preference</label>
+                <input id="planDiet" value="Indian Vegetarian + Eggs" class="w-full rounded-xl bg-white border border-gray-300 px-3 py-2 text-gray-900 focus:border-[#0F766E] focus:outline-none" />
+              </div>
+              <div class="sm:col-span-2 pt-1">
+                <button id="planGenBtn" type="submit" class="px-5 py-2.5 rounded-xl bg-[#0F766E] hover:bg-[#115E59] text-white font-semibold transition">Generate 4-Week AI Split</button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Daily Biometrics Tracker -->
+          <div class="lg:col-span-5 card rounded-2xl p-5 space-y-4">
+            <div>
+              <div class="text-[11px] font-mono uppercase tracking-wider text-[#0F766E]">Daily Recovery Signals</div>
+              <h2 class="text-base font-bold text-gray-900">Biometrics Log</h2>
+            </div>
+            <form id="bioForm" class="grid grid-cols-2 gap-3 text-xs">
+              <div>
+                <label class="block text-gray-700 font-medium mb-1">Weight (kg)</label>
+                <input id="bioWeight" type="number" step="0.1" placeholder="74.5" required class="w-full rounded-xl bg-white border border-gray-300 px-3 py-2 font-mono text-gray-900" />
+              </div>
+              <div>
+                <label class="block text-gray-700 font-medium mb-1">Sleep (hrs)</label>
+                <input id="bioSleep" type="number" step="0.1" placeholder="7.5" required class="w-full rounded-xl bg-white border border-gray-300 px-3 py-2 font-mono text-gray-900" />
+              </div>
+              <div>
+                <label class="block text-gray-700 font-medium mb-1">Water (L)</label>
+                <input id="bioWater" type="number" step="0.1" placeholder="3.2" required class="w-full rounded-xl bg-white border border-gray-300 px-3 py-2 font-mono text-gray-900" />
+              </div>
+              <div>
+                <label class="block text-gray-700 font-medium mb-1">Steps</label>
+                <input id="bioSteps" type="number" placeholder="9500" required class="w-full rounded-xl bg-white border border-gray-300 px-3 py-2 font-mono text-gray-900" />
+              </div>
+              <div class="col-span-2">
+                <button id="bioSaveBtn" type="submit" class="w-full py-2.5 rounded-xl bg-[#0F766E] hover:bg-[#115E59] text-white font-semibold transition">Save Today's Biometrics</button>
+              </div>
+            </form>
+            <div id="bioHistoryList" class="space-y-1.5 text-xs pt-2 border-t border-gray-200 max-h-40 overflow-y-auto"></div>
+          </div>
+        </div>
+
+        <!-- Saved Training Plans -->
+        <div class="card rounded-2xl p-5 space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-bold text-gray-900">Saved Training Plans</h3>
+            <span id="plansCountBadge" class="text-[11px] font-mono text-gray-500">0 plans</span>
+          </div>
+          <div id="plansList" class="space-y-3 text-xs"></div>
+        </div>
+      </section>
+
+      <!-- TAB 5: VOICE COACH -->
+      <section id="tab-coach" class="tab-panel hidden space-y-5">
+        <div class="card rounded-2xl p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <div class="text-[11px] font-mono uppercase tracking-wider text-[#0F766E]">Sarvam 105B Convo + Bulbul v3</div>
+              <h2 class="text-base font-bold text-gray-900">Desi Gym &amp; Nutrition Voice Coach</h2>
+            </div>
+            <button id="coachVoiceBtn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-teal-50 hover:bg-teal-100 border border-teal-200 text-[#0F766E] text-xs font-semibold transition">
+              <i data-lucide="mic" class="w-3.5 h-3.5"></i>
+              <span id="coachVoiceLabel">Ask by Voice</span>
+            </button>
+          </div>
+
+          <div id="coachFeed" class="p-4 rounded-xl bg-[#FAFAFA] border border-gray-200 min-h-[220px] max-h-[380px] overflow-y-auto space-y-3 text-xs">
+            <div class="text-gray-500">Ask anything about progressive overload, Indian vegetarian protein swaps, creatine, or recovery.</div>
           </div>
 
           <form id="coachForm" class="flex gap-2">
-            <input id="coachInput" type="text" placeholder="Ask your coach in English, Hindi, Marathi, Tamil..." class="flex-1 rounded-xl bg-slate-950/90 border border-white/10 focus:border-emerald-400 focus:outline-none px-3.5 py-2.5 text-xs sm:text-sm text-white placeholder:text-slate-500" />
-            <button id="coachSendBtn" type="submit" class="px-5 py-2.5 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-slate-950 font-extrabold text-xs sm:text-sm transition">Ask →</button>
+            <input id="coachInput" placeholder="e.g. How do I hit 140g vegetarian protein without whey?" class="flex-1 rounded-xl bg-white border border-gray-300 focus:border-[#0F766E] focus:outline-none px-3.5 py-2.5 text-xs text-gray-900" />
+            <button id="coachSendBtn" type="submit" class="px-5 py-2.5 rounded-xl bg-[#0F766E] hover:bg-[#115E59] text-white text-xs font-semibold transition">Ask Coach</button>
           </form>
         </div>
       </section>
 
-      <!-- TAB 5: FLEX CARD -->
-      <section id="tab-flex" class="tab-panel hidden space-y-5">
-        <div class="flex flex-wrap items-center justify-between gap-3">
-          <div>
-            <div class="text-[11px] font-mono uppercase tracking-widest text-amber-400">Strava × Duolingo · WhatsApp &amp; IG Stories</div>
-            <h1 class="text-2xl font-black tracking-tight text-white">Daily Streak &amp; Flex Card</h1>
+      <!-- TAB 6: BOTS & CHANNELS (NEW BAKU BHAU ROUTES) -->
+      <section id="tab-bots" class="tab-panel hidden space-y-6">
+        <div class="card rounded-2xl p-6 flex flex-wrap items-center justify-between gap-4">
+          <div class="space-y-1 max-w-2xl">
+            <div class="text-[11px] font-mono uppercase tracking-wider text-[#0F766E]">Telegram &amp; WhatsApp Webhooks</div>
+            <h2 class="text-lg font-bold text-gray-900">Omnichannel Gym Coach Bot</h2>
+            <p class="text-xs text-gray-600 leading-relaxed">
+              Connect Telegram or WhatsApp so every workout or meal text is parsed by Sarvam 105B, answered with Bulbul v3 voice coaching, and logged straight into Cloud D1.
+            </p>
           </div>
-          <div class="flex items-center gap-2">
-            <button type="button" class="flex-theme px-3 py-1.5 rounded-lg bg-emerald-500/20 border border-emerald-400/50 text-emerald-300 text-xs font-semibold" data-theme="emerald">Emerald</button>
-            <button type="button" class="flex-theme px-3 py-1.5 rounded-lg bg-white/[0.05] border border-white/10 text-slate-300 text-xs font-semibold" data-theme="saffron">Saffron</button>
-            <button type="button" class="flex-theme px-3 py-1.5 rounded-lg bg-white/[0.05] border border-white/10 text-slate-300 text-xs font-semibold" data-theme="cyan">Cyan</button>
-          </div>
+          <span id="botEventsStat" class="px-3 py-1.5 rounded-lg bg-[#FAFAFA] border border-gray-200 font-mono text-[11px] text-gray-700">0 webhook events</span>
         </div>
 
-        <div class="grid lg:grid-cols-12 gap-6 items-start">
-          <div class="lg:col-span-6 flex justify-center">
-            <canvas id="flexCanvas" width="1080" height="1350" class="w-full max-w-[360px] rounded-3xl border border-white/15 shadow-2xl"></canvas>
-          </div>
-          <div class="lg:col-span-6 card rounded-3xl p-6 space-y-4">
-            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-300 text-xs font-mono font-bold" id="flexStreakHeadline">🔥 0-DAY STREAK</div>
-            <h2 class="text-xl font-extrabold text-white">Share your lift &amp; protein hit</h2>
-            <p class="text-xs text-slate-400 leading-relaxed">Generated live on your device in crisp 1080×1350 PNG from your D1 workout PRs, daily macro rings, and Sarvam Prism Readiness score.</p>
-            <div class="flex flex-wrap gap-3 pt-2">
-              <button type="button" id="downloadFlexBtn" class="px-5 py-3 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-slate-950 font-extrabold text-sm transition shadow-lg shadow-emerald-500/20">⬇️ Download PNG</button>
-              <button type="button" id="shareFlexBtn" class="px-5 py-3 rounded-xl bg-white/[0.08] hover:bg-white/[0.14] text-white border border-white/15 font-bold text-sm transition">📲 Share to WhatsApp / IG</button>
+        <div class="grid lg:grid-cols-12 gap-5">
+          <!-- Webhook Config -->
+          <div class="lg:col-span-5 card rounded-2xl p-5 space-y-4">
+            <div class="flex items-center justify-between">
+              <h3 class="text-sm font-bold text-gray-900">Webhook Configuration</h3>
+              <select id="botPlatformSelect" class="rounded-lg bg-white border border-gray-300 px-2.5 py-1 text-xs font-semibold text-gray-900">
+                <option value="telegram">Telegram</option>
+                <option value="whatsapp">WhatsApp</option>
+              </select>
             </div>
+            <div class="space-y-1.5">
+              <label class="text-[11px] font-mono text-gray-500">LIVE WEBHOOK URL</label>
+              <div class="flex gap-2">
+                <input id="botWebhookUrl" readonly class="flex-1 rounded-xl bg-[#FAFAFA] border border-gray-200 px-3 py-2 font-mono text-[11px] text-gray-700" />
+                <button id="copyWebhookBtn" type="button" class="px-3 py-2 rounded-xl bg-gray-100 hover:bg-gray-200 text-xs font-semibold text-gray-800">Copy</button>
+              </div>
+            </div>
+            <form id="botConfigForm" class="space-y-3 text-xs">
+              <div>
+                <label class="block text-gray-700 font-medium mb-1">Bot Token (Optional)</label>
+                <input id="botTokenInput" placeholder="123456:ABC-DEF..." class="w-full rounded-xl bg-white border border-gray-300 px-3 py-2 font-mono text-xs" />
+              </div>
+              <div>
+                <label class="block text-gray-700 font-medium mb-1">Chat ID / Phone</label>
+                <input id="botChatIdInput" placeholder="@ranjeet_gym or +91..." class="w-full rounded-xl bg-white border border-gray-300 px-3 py-2 font-mono text-xs" />
+              </div>
+              <div class="flex gap-2">
+                <button type="submit" class="flex-1 py-2 rounded-xl bg-[#0F766E] hover:bg-[#115E59] text-white font-semibold transition">Save Bot</button>
+                <button id="rotateSecretBtn" type="button" class="px-3 py-2 rounded-xl bg-gray-100 hover:bg-gray-200 text-gray-700 font-semibold transition">Rotate Secret</button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Interactive Bot Sandbox Simulator -->
+          <div class="lg:col-span-7 card rounded-2xl p-5 flex flex-col justify-between space-y-4">
+            <div class="flex items-center justify-between border-b border-gray-200 pb-3">
+              <div>
+                <div class="text-[11px] font-mono uppercase tracking-wider text-[#0F766E]">Live Interactive Sandbox</div>
+                <h3 class="text-sm font-bold text-gray-900">Simulate Telegram / WhatsApp Gym Message</h3>
+              </div>
+              <span class="text-[11px] font-mono text-gray-500">Bulbul v3 Audio</span>
+            </div>
+
+            <div id="botSimFeed" class="p-4 rounded-xl bg-[#FAFAFA] border border-gray-200 min-h-[200px] max-h-[320px] overflow-y-auto space-y-3 text-xs">
+              <div class="text-gray-500">Send a test message like "Deadlift 120kg 3x5" or "Ate 4 egg whites and 2 toast" to test the live webhook handler.</div>
+            </div>
+
+            <form id="botSimForm" class="flex gap-2">
+              <input id="botSimInput" placeholder="e.g. Incline dumbbell press 28kg 3 sets of 10" class="flex-1 rounded-xl bg-white border border-gray-300 focus:border-[#0F766E] focus:outline-none px-3.5 py-2.5 text-xs text-gray-900" />
+              <button id="botSimBtn" type="submit" class="px-4 py-2.5 rounded-xl bg-[#0F766E] hover:bg-[#115E59] text-white text-xs font-semibold transition">Simulate</button>
+            </form>
           </div>
         </div>
       </section>
+
+      <!-- TAB 7: EXPORTS & DEVELOPER API (NEW BAKU BHAU ROUTES) -->
+      <section id="tab-exports" class="tab-panel hidden space-y-6">
+        <div class="grid md:grid-cols-2 gap-5">
+          <div class="card rounded-2xl p-6 space-y-3">
+            <div class="text-[11px] font-mono uppercase tracking-wider text-[#0F766E]">Portable Training Data</div>
+            <h2 class="text-base font-bold text-gray-900">CSV Export &amp; Printable Summary</h2>
+            <p class="text-xs text-gray-600 leading-relaxed">Download your complete Cloud D1 workouts, thali macros, and biometrics log as CSV, or print a clean coaching summary.</p>
+            <div class="flex flex-wrap gap-2 pt-2">
+              <a href="/api/export/csv" download="prana-export.csv" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#0F766E] hover:bg-[#115E59] text-white text-xs font-semibold transition">
+                <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                Download CSV
+              </a>
+              <button id="printSummaryBtn" type="button" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-gray-100 hover:bg-gray-200 text-gray-900 text-xs font-semibold transition">
+                <i data-lucide="printer" class="w-3.5 h-3.5"></i>
+                Print Summary
+              </button>
+            </div>
+          </div>
+
+          <div class="card rounded-2xl p-6 space-y-3">
+            <div class="text-[11px] font-mono uppercase tracking-wider text-[#0F766E]">REST Quickstart</div>
+            <h2 class="text-base font-bold text-gray-900">Query Prana with Bearer Token</h2>
+            <pre id="curlSnippet" class="p-3 rounded-xl bg-[#FAFAFA] border border-gray-200 font-mono text-[11px] text-gray-800 overflow-x-auto">curl -H "Authorization: Bearer pr_live_YOUR_KEY" \\
+  https://prana.ranjeetrdhumal.workers.dev/api/me</pre>
+            <button id="copyCurlBtn" type="button" class="px-3.5 py-1.5 rounded-lg bg-gray-100 hover:bg-gray-200 text-gray-900 text-xs font-semibold transition">Copy cURL</button>
+          </div>
+        </div>
+
+        <div class="card rounded-2xl p-6 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h3 class="text-sm font-bold text-gray-900">Developer API Keys</h3>
+              <p class="text-xs text-gray-500">Keys are SHA-256 hashed in Cloudflare D1 and displayed once upon creation.</p>
+            </div>
+            <form id="createKeyForm" class="flex gap-2">
+              <input id="newKeyName" placeholder="Key label (e.g. Apple Watch)" required class="rounded-xl bg-white border border-gray-300 px-3 py-1.5 text-xs text-gray-900" />
+              <button type="submit" class="px-4 py-1.5 rounded-xl bg-[#0F766E] hover:bg-[#115E59] text-white text-xs font-semibold transition">Mint Key</button>
+            </form>
+          </div>
+
+          <div id="newKeyReveal" class="hidden p-4 rounded-xl bg-teal-50 border border-teal-200 space-y-2 text-xs">
+            <div class="font-semibold text-[#0F766E]">Copy your new API key now — it will not be shown again:</div>
+            <div class="flex gap-2">
+              <input id="revealedKeyInput" readonly class="flex-1 rounded-lg bg-white border border-teal-200 px-3 py-1.5 font-mono text-xs text-gray-900" />
+              <button id="copyNewKeyBtn" type="button" class="px-3 py-1.5 rounded-lg bg-[#0F766E] text-white text-xs font-semibold">Copy</button>
+            </div>
+          </div>
+
+          <div id="apiKeysList" class="space-y-2 text-xs"></div>
+        </div>
+      </section>
+
     </main>
-
-    <!-- Mobile Fixed Bottom Tab Bar -->
-    <nav id="mobileNav" class="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-[#070b14]/95 backdrop-blur-xl border-t border-white/[0.08] safe-bottom">
-      <div class="grid grid-cols-5 max-w-lg mx-auto px-1 pt-1.5 pb-1">
-        <button type="button" data-tab="today" class="mob-btn flex flex-col items-center gap-0.5 py-1 rounded-xl text-[10px] font-semibold transition">
-          <span class="text-lg leading-none">⚡</span><span>Today</span>
-        </button>
-        <button type="button" data-tab="thali" class="mob-btn flex flex-col items-center gap-0.5 py-1 rounded-xl text-[10px] font-semibold transition">
-          <span class="text-lg leading-none">🍛</span><span>Thali AI</span>
-        </button>
-        <button type="button" data-tab="gym" class="mob-btn flex flex-col items-center gap-0.5 py-1 rounded-xl text-[10px] font-semibold transition">
-          <span class="text-lg leading-none">🏋️</span><span>Gym Log</span>
-        </button>
-        <button type="button" data-tab="coach" class="mob-btn flex flex-col items-center gap-0.5 py-1 rounded-xl text-[10px] font-semibold transition">
-          <span class="text-lg leading-none">🎧</span><span>Coach</span>
-        </button>
-        <button type="button" data-tab="flex" class="mob-btn flex flex-col items-center gap-0.5 py-1 rounded-xl text-[10px] font-semibold transition">
-          <span class="text-lg leading-none">🔥</span><span>Flex</span>
-        </button>
-      </div>
-    </nav>
   </div>
 </div>
 
-<!-- Profile / Goals Modal -->
-<div id="goalsModal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
-  <div class="w-full max-w-md card rounded-3xl p-6 space-y-4">
+<!-- Minimal White Fixed Mobile Bottom Bar -->
+<nav class="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur-md border-t border-gray-200 grid grid-cols-5 h-16 px-1 text-[10px]">
+  <button data-tab="home" class="mob-btn active flex flex-col items-center justify-center gap-1"><i data-lucide="layout-dashboard" class="w-4 h-4"></i><span>Today</span></button>
+  <button data-tab="gym" class="mob-btn flex flex-col items-center justify-center gap-1"><i data-lucide="dumbbell" class="w-4 h-4"></i><span>Gym</span></button>
+  <button data-tab="thali" class="mob-btn flex flex-col items-center justify-center gap-1"><i data-lucide="utensils" class="w-4 h-4"></i><span>Thali</span></button>
+  <button data-tab="plans" class="mob-btn flex flex-col items-center justify-center gap-1"><i data-lucide="calendar-range" class="w-4 h-4"></i><span>Plans</span></button>
+  <button data-tab="bots" class="mob-btn flex flex-col items-center justify-center gap-1"><i data-lucide="bot" class="w-4 h-4"></i><span>Bots</span></button>
+</nav>
+
+<!-- Light Editorial 1080x1350 Workout Flex Card Modal -->
+<div id="flexModal" class="hidden fixed inset-0 z-50 bg-gray-900/30 backdrop-blur-sm flex items-center justify-center p-4">
+  <div class="bg-white border border-gray-200 rounded-3xl max-w-md w-full p-5 space-y-4 shadow-xl">
     <div class="flex items-center justify-between">
-      <h2 class="text-base font-extrabold text-white">Fitness Targets &amp; Profile</h2>
-      <button type="button" id="closeGoalsModal" class="text-slate-400 hover:text-white text-sm">✕</button>
-    </div>
-    <form id="profileForm" class="space-y-3.5">
       <div>
-        <label class="block text-xs text-slate-400 mb-1">Primary Goal</label>
-        <select id="profGoal" class="w-full rounded-xl bg-slate-950 border border-white/10 px-3 py-2.5 text-sm text-white">
-          <option value="Build Muscle">Build Muscle</option>
-          <option value="Fat Loss &amp; Recomp">Fat Loss &amp; Recomp</option>
-          <option value="Strength &amp; PRs">Strength &amp; PRs</option>
-          <option value="General Fitness">General Fitness</option>
-        </select>
+        <div class="text-[11px] font-mono uppercase tracking-wider text-[#0F766E]">1080×1350 Editorial PNG</div>
+        <h3 class="text-sm font-bold text-gray-900">Shareable Prana Flex Card</h3>
       </div>
-      <div class="grid grid-cols-2 gap-3">
-        <div>
-          <label class="block text-xs text-slate-400 mb-1">Daily Protein (g)</label>
-          <input id="profProtein" type="number" min="30" max="350" class="w-full rounded-xl bg-slate-950 border border-white/10 px-3 py-2.5 text-sm text-white font-mono" />
-        </div>
-        <div>
-          <label class="block text-xs text-slate-400 mb-1">Daily Calories</label>
-          <input id="profCalories" type="number" min="1000" max="6000" class="w-full rounded-xl bg-slate-950 border border-white/10 px-3 py-2.5 text-sm text-white font-mono" />
-        </div>
-      </div>
-      <div class="flex items-center justify-between pt-2">
-        <button type="button" id="logoutMobile" class="text-xs text-rose-400 hover:text-rose-300 font-semibold">Sign out</button>
-        <button type="submit" class="px-5 py-2.5 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-slate-950 font-extrabold text-xs">Save Targets</button>
-      </div>
-    </form>
+      <button id="closeFlexBtn" class="px-2.5 py-1 rounded-lg bg-gray-100 hover:bg-gray-200 text-xs text-gray-700">Close</button>
+    </div>
+    <canvas id="flexCanvas" width="1080" height="1350" class="w-full rounded-2xl border border-gray-200"></canvas>
+    <div class="flex gap-2">
+      <button id="downloadFlexBtn" class="flex-1 py-2.5 rounded-xl bg-[#0F766E] hover:bg-[#115E59] text-white text-xs font-semibold transition">Download PNG</button>
+    </div>
   </div>
 </div>
+
+<!-- Toast Stack -->
+<div id="toastStack" class="fixed bottom-20 lg:bottom-5 right-5 z-50 space-y-2 max-w-xs w-full pointer-events-none"></div>
 
 <script>
-(function () {
-  var LANGS = [
-    ["hi-IN", "Hindi (हिन्दी)"],
-    ["mr-IN", "Marathi (मराठी)"],
-    ["en-IN", "English (India)"],
-    ["ta-IN", "Tamil (தமிழ்)"],
-    ["te-IN", "Telugu (తెలుగు)"],
-    ["bn-IN", "Bengali (বাংলা)"],
-    ["gu-IN", "Gujarati (ગુજરાતી)"],
-    ["kn-IN", "Kannada (ಕನ್ನಡ)"],
-    ["ml-IN", "Malayalam (മലയാളം)"],
-    ["pa-IN", "Punjabi (ਪੰਜਾਬੀ)"],
-    ["od-IN", "Odia (ଓଡ଼ିଆ)"],
-    ["as-IN", "Assamese (অসমীয়া)"],
-    ["ur-IN", "Urdu (اردو)"]
-  ];
+const STATE = {
+  user: null,
+  workouts: [],
+  meals: [],
+  plans: [],
+  biometrics: [],
+  bots: [],
+  keys: [],
+  summary: { readiness: 86, protein_g: 0, calories: 0, volume_kg: 0, protein_target: 140, calorie_target: 2200 },
+  restSec: 90,
+  restInterval: null,
+};
 
-  var state = {
-    tab: "today",
-    lang: "hi-IN",
-    flexTheme: "emerald",
-    user: { name: "Lifter", goal: "Build Muscle", daily_protein_g: 110, daily_calories: 2100, preferred_lang: "hi-IN" },
-    workouts: [],
-    meals: [],
-    coach_messages: [],
-    streak_days: 0,
-    chart: null,
-    mealAudioBlob: null,
-    workoutAudioBlob: null,
-    recorder: null,
-    recChunks: [],
-    recTarget: null,
-    restTotal: 90,
-    restLeft: 90,
-    restInterval: null
-  };
+function esc(s) {
+  return String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+}
 
-  function el(id) { return document.getElementById(id); }
+function showToast(msg, type = "ok") {
+  const stack = document.getElementById("toastStack");
+  const el = document.createElement("div");
+  const cls = type === "err"
+    ? "bg-white border-rose-300 text-rose-700"
+    : "bg-white border-teal-300 text-gray-900";
+  el.className = "pointer-events-auto px-4 py-3 rounded-xl border shadow-md text-xs font-medium " + cls;
+  el.textContent = msg;
+  stack.appendChild(el);
+  setTimeout(() => { el.style.opacity = "0"; setTimeout(() => el.remove(), 220); }, 3200);
+}
 
-  function esc(s) {
-    return String(s == null ? "" : s)
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;");
-  }
+function playB64Audio(b64) {
+  if (!b64) return;
+  try {
+    const a = new Audio("data:audio/wav;base64," + b64);
+    a.play().catch(() => {});
+  } catch {}
+}
 
-  function parseMaybeJson(val, fallback) {
-    if (val == null) return fallback;
-    if (typeof val === "object") return val;
-    try { return JSON.parse(val); } catch (e) { return fallback; }
-  }
+function renderAudioBtn(b64) {
+  if (!b64) return "";
+  const id = "aud_" + Math.random().toString(36).slice(2, 8);
+  window[id] = b64;
+  return \`<button type="button" onclick="playB64Audio(window['\${id}'])" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-white border border-teal-200 text-[#0F766E] text-[11px] font-mono font-semibold hover:bg-teal-50">Play Bulbul v3 Voice</button>\`;
+}
 
-  function showToast(msg) {
-    var t = el("toast");
-    t.textContent = msg;
-    t.classList.remove("hidden");
-    clearTimeout(t._tm);
-    t._tm = setTimeout(function () { t.classList.add("hidden"); }, 3400);
-  }
+// Tab switching
+const TITLES = {
+  home: "Today & Readiness",
+  gym: "Gym Log & Personal Records",
+  thali: "Thali AI Macro Scanner",
+  plans: "Plans & Biometrics",
+  coach: "Desi Voice Coach",
+  bots: "Bots & Channels",
+  exports: "Exports & Developer API",
+};
 
-  function audioPlayerHtml(b64) {
-    if (!b64) return "";
-    var src = b64.indexOf("data:") === 0 ? b64 : "data:audio/wav;base64," + b64;
-    return '<audio controls autoplay class="w-full h-9 mt-2 rounded-lg" src="' + src + '"></audio>';
-  }
-
-  function populateLangSelects() {
-    var opts = LANGS.map(function (p) {
-      return '<option value="' + p[0] + '">' + p[1] + '</option>';
-    }).join("");
-    document.querySelectorAll(".lang-select").forEach(function (sel) {
-      sel.innerHTML = opts;
-      sel.value = state.lang;
-      sel.onchange = function () {
-        state.lang = sel.value;
-        document.querySelectorAll(".lang-select").forEach(function (s2) { s2.value = state.lang; });
-      };
-    });
-  }
-
-  function setTab(name) {
-    state.tab = name;
-    document.querySelectorAll(".tab-panel").forEach(function (p) { p.classList.add("hidden"); });
-    var activePanel = el("tab-" + name);
-    if (activePanel) activePanel.classList.remove("hidden");
-
-    document.querySelectorAll(".nav-btn").forEach(function (b) {
-      var active = b.getAttribute("data-tab") === name;
-      b.className = "nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold transition text-left " +
-        (active ? "bg-emerald-400/15 text-emerald-300 border border-emerald-400/25" : "text-slate-400 hover:text-white hover:bg-white/[0.04]");
-    });
-
-    document.querySelectorAll(".mob-btn").forEach(function (b) {
-      var active = b.getAttribute("data-tab") === name;
-      b.className = "mob-btn flex flex-col items-center gap-0.5 py-1 rounded-xl text-[10px] font-semibold transition " +
-        (active ? "text-emerald-400 bg-emerald-400/10" : "text-slate-400");
-    });
-
-    if (name === "flex") drawFlexCard();
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  }
-
-  function computePRMap(workouts) {
-    var best = {};
-    workouts.forEach(function (w) {
-      var exs = parseMaybeJson(w.exercises || w.exercises_json, []);
-      exs.forEach(function (ex) {
-        var key = String(ex.name || "").trim().toLowerCase();
-        var wt = Number(ex.weight_kg || 0);
-        if (key && wt > 0) {
-          if (!best[key] || wt > best[key]) best[key] = wt;
-        }
-      });
-    });
-    return best;
-  }
-
-  function computeReadiness() {
-    var score = 84;
-    var pills = [];
-    var latestW = state.workouts[0];
-    if (latestW) {
-      var wp = parseMaybeJson(latestW.prism || latestW.prism_json, null);
-      var ans = wp && wp.answers ? wp.answers : wp;
-      if (ans && ans.sustainable_progressive_overload && ans.sustainable_progressive_overload.probabilities) {
-        var ov = Math.round((ans.sustainable_progressive_overload.probabilities.yes || 0.8) * 100);
-        score = Math.round(score * 0.4 + ov * 0.6);
-        pills.push({ text: "Overload " + ov + "%", cls: "bg-emerald-500/15 text-emerald-300 border-emerald-500/30" });
-      }
-      if (ans && ans.injury_or_overtraining_risk && ans.injury_or_overtraining_risk.probabilities) {
-        var inj = Math.round((ans.injury_or_overtraining_risk.probabilities.yes || 0) * 100);
-        if (inj >= 45) {
-          score -= 18;
-          pills.push({ text: "Injury Risk " + inj + "%", cls: "bg-amber-500/15 text-amber-300 border-amber-500/30" });
-        } else {
-          pills.push({ text: "Low Injury Risk", cls: "bg-white/[0.06] text-slate-300 border-white/10" });
-        }
-      }
-    }
-    var latestM = state.meals[0];
-    if (latestM) {
-      var mp = parseMaybeJson(latestM.prism || latestM.prism_json, null);
-      var mans = mp && mp.answers ? mp.answers : mp;
-      if (mans && mans.protein_deficit_or_junk_calories && mans.protein_deficit_or_junk_calories.choice === "yes") {
-        score -= 8;
-        pills.push({ text: "Boost Protein", cls: "bg-rose-500/15 text-rose-300 border-rose-500/30" });
-      }
-    }
-    score = Math.max(25, Math.min(99, score));
-    return { score: score, pills: pills };
-  }
-
-  function todayTotals() {
-    var todayStr = new Date().toISOString().slice(0, 10);
-    var todays = state.meals.filter(function (m) { return String(m.date || "").slice(0, 10) === todayStr; });
-    var list = todays.length ? todays : state.meals.slice(0, 3);
-    var p = 0, c = 0, carbs = 0, fat = 0;
-    list.forEach(function (m) {
-      p += Number(m.protein_g || 0);
-      c += Number(m.calories || 0);
-      carbs += Number(m.carbs_g || 0);
-      fat += Number(m.fat_g || 0);
-    });
-    return { protein: Math.round(p), calories: Math.round(c), carbs: Math.round(carbs), fat: Math.round(fat) };
-  }
-
-  function renderAll() {
-    var u = state.user || {};
-    var firstName = (u.name || "Lifter").split(" ")[0];
-    el("todayGreeting").textContent = "Namaste, " + firstName;
-    el("todayDateLabel").textContent = new Date().toLocaleDateString("en-IN", { weekday: "short", day: "numeric", month: "short" }).toUpperCase();
-    el("sidebarUserName").textContent = u.name || "Lifter";
-    el("sidebarUserGoal").textContent = (u.goal || "Build Muscle") + " · " + (u.daily_protein_g || 110) + "g P";
-
-    var streak = Number(state.streak_days || 0);
-    el("mobileStreakPill").textContent = "🔥 " + streak + "d";
-    el("desktopStreakBadge").textContent = "🔥 " + streak + "-day streak";
-    el("flexStreakHeadline").textContent = "🔥 " + streak + "-DAY STREAK";
-
-    // Readiness ring
-    var r = computeReadiness();
-    el("readinessValue").textContent = r.score;
-    el("readinessRing").style.strokeDashoffset = String(314.16 * (1 - r.score / 100));
-    el("readinessRing").style.stroke = r.score >= 75 ? "#10b981" : (r.score >= 55 ? "#f59e0b" : "#f43f5e");
-    el("readinessTitle").textContent = r.score >= 75 ? "Primed to Push" : (r.score >= 55 ? "Moderate Recovery" : "Prioritize Recovery");
-    el("readinessPills").innerHTML = r.pills.map(function (pi) {
-      return '<span class="px-2 py-0.5 rounded-full border text-[10px] font-mono ' + pi.cls + '">' + esc(pi.text) + '</span>';
-    }).join("");
-
-    // Macro rings
-    var totals = todayTotals();
-    var pGoal = Number(u.daily_protein_g || 110);
-    var cGoal = Number(u.daily_calories || 2100);
-    var pPct = Math.min(100, Math.round((totals.protein / Math.max(1, pGoal)) * 100));
-    var cPct = Math.min(100, Math.round((totals.calories / Math.max(1, cGoal)) * 100));
-    el("proteinVal").textContent = totals.protein + "g";
-    el("proteinTarget").textContent = "/ " + pGoal + "g goal";
-    el("proteinPct").textContent = pPct + "%";
-    el("proteinRing").style.strokeDashoffset = String(251.33 * (1 - pPct / 100));
-
-    el("calVal").textContent = totals.calories.toLocaleString();
-    el("calTarget").textContent = "/ " + cGoal.toLocaleString() + " kcal";
-    el("calPct").textContent = cPct + "%";
-    el("calRing").style.strokeDashoffset = String(251.33 * (1 - cPct / 100));
-    el("carbsVal").textContent = totals.carbs + "g";
-    el("fatVal").textContent = totals.fat + "g";
-
-    // Profile modal defaults
-    el("profGoal").value = u.goal || "Build Muscle";
-    el("profProtein").value = pGoal;
-    el("profCalories").value = cGoal;
-
-    renderWorkouts();
-    renderMeals();
-    renderCoachMessages();
-    renderChart();
-    if (state.tab === "flex") drawFlexCard();
-  }
-
-  function renderWorkouts() {
-    var prMap = computePRMap(state.workouts);
-    var prTotal = Object.keys(prMap).length;
-    el("prCountBadge").textContent = prTotal + " PRs tracked";
-
-    var shortHtml = state.workouts.slice(0, 4).map(function (w) {
-      return '<div class="p-3 rounded-2xl bg-white/[0.03] border border-white/[0.06] flex items-center justify-between gap-2">' +
-        '<div class="min-w-0">' +
-          '<div class="font-semibold text-white truncate">' + esc(w.title || "Workout") + '</div>' +
-          '<div class="text-[11px] text-slate-400 font-mono">' + esc(w.date || "") + ' · ' + esc(w.muscle_group || "Gym") + ' · ' + (w.calories_burned || 0) + ' kcal</div>' +
-        '</div>' +
-        '<button type="button" data-del-wk="' + esc(w.id) + '" class="text-slate-500 hover:text-rose-400 text-xs px-1.5" title="Delete">✕</button>' +
-      '</div>';
-    }).join("") || '<div class="text-slate-500 py-4 text-center">No workouts logged yet. Tap Log Set!</div>';
-    el("todayWorkoutsList").innerHTML = shortHtml;
-
-    var fullHtml = state.workouts.map(function (w) {
-      var exs = parseMaybeJson(w.exercises || w.exercises_json, []);
-      var exRows = exs.map(function (ex) {
-        var key = String(ex.name || "").trim().toLowerCase();
-        var wt = Number(ex.weight_kg || 0);
-        var isPr = wt > 0 && prMap[key] === wt;
-        return '<div class="flex items-center justify-between py-1 border-t border-white/[0.05] text-[11px]">' +
-          '<span class="text-slate-200">' + esc(ex.name) + (isPr ? ' <span class="ml-1 px-1.5 py-0.5 rounded bg-amber-400/15 text-amber-300 font-mono text-[9px] font-bold">🏆 PR</span>' : '') + '</span>' +
-          '<span class="font-mono text-slate-400 tabular">' + esc(ex.sets) + '×' + esc(ex.reps) + (wt ? ' @ ' + wt + 'kg' : '') + '</span>' +
-        '</div>';
-      }).join("");
-      return '<div class="p-4 rounded-2xl bg-slate-950/80 border border-white/[0.08] space-y-2">' +
-        '<div class="flex items-start justify-between gap-2">' +
-          '<div>' +
-            '<div class="font-bold text-white text-sm">' + esc(w.title || "Workout") + '</div>' +
-            '<div class="text-[11px] font-mono text-emerald-400">' + esc(w.date || "") + ' · ' + esc(w.muscle_group || "Strength") + ' · ' + (w.duration_min || 45) + ' min</div>' +
-          '</div>' +
-          '<button type="button" data-del-wk="' + esc(w.id) + '" class="text-slate-500 hover:text-rose-400 text-xs px-2 py-1">Delete</button>' +
-        '</div>' +
-        exRows +
-        (w.localized_brief ? '<p class="text-[11px] text-slate-300 bg-white/[0.03] rounded-xl p-2.5 mt-1">' + esc(w.localized_brief) + '</p>' : '') +
-      '</div>';
-    }).join("") || '<div class="text-slate-500 py-6 text-center">Speak your first set above to start tracking PRs.</div>';
-    el("workoutsHistoryList").innerHTML = fullHtml;
-  }
-
-  function renderMeals() {
-    var shortHtml = state.meals.slice(0, 4).map(function (m) {
-      return '<div class="p-3 rounded-2xl bg-white/[0.03] border border-white/[0.06] flex items-center justify-between gap-2">' +
-        '<div class="min-w-0">' +
-          '<div class="font-semibold text-white truncate">' + esc(m.meal_name || "Meal") + '</div>' +
-          '<div class="text-[11px] font-mono text-emerald-400 tabular">' + (m.protein_g || 0) + 'g P · ' + (m.calories || 0) + ' kcal <span class="text-slate-500">· ' + esc(m.date || "") + '</span></div>' +
-        '</div>' +
-        '<button type="button" data-del-ml="' + esc(m.id) + '" class="text-slate-500 hover:text-rose-400 text-xs px-1.5" title="Delete">✕</button>' +
-      '</div>';
-    }).join("") || '<div class="text-slate-500 py-4 text-center">No meals scanned yet. Snap your thali!</div>';
-    el("todayMealsList").innerHTML = shortHtml;
-
-    var fullHtml = state.meals.map(function (m) {
-      var analysis = parseMaybeJson(m.analysis || m.analysis_json, {});
-      var tips = (analysis && analysis.tips) ? analysis.tips : [];
-      return '<div class="p-4 rounded-2xl bg-slate-950/80 border border-white/[0.08] space-y-2">' +
-        '<div class="flex items-start justify-between gap-2">' +
-          '<div>' +
-            '<div class="font-bold text-white text-sm">' + esc(m.meal_name || "Meal") + '</div>' +
-            '<div class="text-[11px] font-mono text-slate-400">' + esc(m.date || "") + ' · ' + esc(m.meal_type || "Meal") + '</div>' +
-          '</div>' +
-          '<button type="button" data-del-ml="' + esc(m.id) + '" class="text-slate-500 hover:text-rose-400 text-xs px-2 py-1">Delete</button>' +
-        '</div>' +
-        '<div class="grid grid-cols-4 gap-1.5 text-center font-mono text-[11px]">' +
-          '<div class="p-1.5 rounded-lg bg-white/[0.04]"><div class="font-bold text-white">' + (m.calories || 0) + '</div><div class="text-[9px] text-slate-400">kcal</div></div>' +
-          '<div class="p-1.5 rounded-lg bg-emerald-500/15 text-emerald-300"><div class="font-bold">' + (m.protein_g || 0) + 'g</div><div class="text-[9px]">Protein</div></div>' +
-          '<div class="p-1.5 rounded-lg bg-white/[0.04]"><div class="font-bold text-white">' + (m.carbs_g || 0) + 'g</div><div class="text-[9px] text-slate-400">Carbs</div></div>' +
-          '<div class="p-1.5 rounded-lg bg-white/[0.04]"><div class="font-bold text-white">' + (m.fat_g || 0) + 'g</div><div class="text-[9px] text-slate-400">Fat</div></div>' +
-        '</div>' +
-        (m.localized_brief ? '<p class="text-[11px] text-slate-300 bg-white/[0.03] rounded-xl p-2.5">' + esc(m.localized_brief) + '</p>' : '') +
-        (tips.length ? '<div class="text-[11px] text-emerald-300">💡 ' + esc(tips[0]) + '</div>' : '') +
-      '</div>';
-    }).join("") || '<div class="text-slate-500 py-6 text-center">Upload a thali photo or lab PDF to see macro intelligence.</div>';
-    el("mealsHistoryList").innerHTML = fullHtml;
-  }
-
-  function renderCoachMessages() {
-    var box = el("coachMessages");
-    if (!state.coach_messages.length) {
-      box.innerHTML = '<div class="h-full flex flex-col items-center justify-center text-center p-6 space-y-2">' +
-        '<div class="text-3xl">🎧</div>' +
-        '<div class="text-sm font-bold text-white">Your Desi Gym &amp; Nutrition Voice Coach</div>' +
-        '<p class="text-xs text-slate-400 max-w-sm">Ask about remaining protein, progressive overload, soreness, or vegetarian swaps in any of 13 Indian languages.</p>' +
-      '</div>';
-      return;
-    }
-    box.innerHTML = state.coach_messages.map(function (msg) {
-      var isUser = (msg.role || msg.sender) === "user";
-      var txt = msg.content || msg.message || msg.text || "";
-      return '<div class="flex ' + (isUser ? 'justify-end' : 'justify-start') + '">' +
-        '<div class="max-w-[85%] rounded-2xl px-4 py-3 text-xs sm:text-sm leading-relaxed ' +
-          (isUser ? 'bg-emerald-400 text-slate-950 font-semibold' : 'bg-white/[0.06] border border-white/10 text-slate-100') + '">' +
-          '<div>' + esc(txt) + '</div>' +
-          (msg.audio_b64 ? audioPlayerHtml(msg.audio_b64) : '') +
-        '</div>' +
-      '</div>';
-    }).join("");
-    box.scrollTop = box.scrollHeight;
-  }
-
-  function renderChart() {
-    var canvas = el("macroChart");
-    if (!canvas || typeof Chart === "undefined") return;
-    var byDate = {};
-    state.meals.forEach(function (m) {
-      var d = String(m.date || "").slice(5, 10) || "Day";
-      if (!byDate[d]) byDate[d] = { p: 0, b: 0 };
-      byDate[d].p += Number(m.protein_g || 0);
-    });
-    state.workouts.forEach(function (w) {
-      var d = String(w.date || "").slice(5, 10) || "Day";
-      if (!byDate[d]) byDate[d] = { p: 0, b: 0 };
-      byDate[d].b += Number(w.calories_burned || 0);
-    });
-    var labels = Object.keys(byDate).sort().slice(-7);
-    if (!labels.length) labels = ["Today"];
-    var proteinData = labels.map(function (k) { return byDate[k] ? byDate[k].p : 0; });
-    var burnData = labels.map(function (k) { return byDate[k] ? Math.round(byDate[k].b / 5) : 0; });
-
-    if (state.chart) state.chart.destroy();
-    state.chart = new Chart(canvas.getContext("2d"), {
-      type: "bar",
-      data: {
-        labels: labels,
-        datasets: [
-          { label: "Protein (g)", data: proteinData, backgroundColor: "rgba(16,185,129,0.8)", borderRadius: 6 },
-          { label: "Burn (kcal/5)", data: burnData, backgroundColor: "rgba(6,182,212,0.55)", borderRadius: 6 }
-        ]
-      },
-      options: {
-        responsive: true,
-        maintainAspectRatio: false,
-        plugins: { legend: { labels: { color: "#94a3b8", font: { size: 10 } } } },
-        scales: {
-          x: { ticks: { color: "#94a3b8", font: { size: 10 } }, grid: { display: false } },
-          y: { ticks: { color: "#64748b", font: { size: 10 } }, grid: { color: "rgba(255,255,255,0.06)" } }
-        }
-      }
-    });
-  }
-
-  function drawFlexCard() {
-    var c = el("flexCanvas");
-    if (!c) return;
-    var ctx = c.getContext("2d");
-    var W = c.width, H = c.height;
-    var palettes = {
-      emerald: { bg1: "#042f2e", bg2: "#05080f", accent: "#10b981", accent2: "#34d399" },
-      saffron: { bg1: "#451a03", bg2: "#090807", accent: "#f59e0b", accent2: "#fbbf24" },
-      cyan: { bg1: "#083344", bg2: "#05080f", accent: "#06b6d4", accent2: "#38bdf8" }
-    };
-    var pal = palettes[state.flexTheme] || palettes.emerald;
-
-    var g = ctx.createLinearGradient(0, 0, W, H);
-    g.addColorStop(0, pal.bg1);
-    g.addColorStop(0.55, pal.bg2);
-    g.addColorStop(1, "#020617");
-    ctx.fillStyle = g;
-    ctx.fillRect(0, 0, W, H);
-
-    // Subtle grid
-    ctx.strokeStyle = "rgba(255,255,255,0.04)";
-    ctx.lineWidth = 2;
-    for (var x = 0; x < W; x += 90) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
-    for (var y = 0; y < H; y += 90) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
-
-    // Header brand
-    ctx.fillStyle = pal.accent;
-    ctx.font = "900 44px Inter, sans-serif";
-    ctx.fillText("प्रा  PRANA", 76, 120);
-    ctx.fillStyle = "rgba(255,255,255,0.55)";
-    ctx.font = "600 26px JetBrains Mono, monospace";
-    ctx.fillText(new Date().toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" }).toUpperCase(), 76, 166);
-
-    // Streak pill
-    var streakText = "🔥 " + (state.streak_days || 0) + "-DAY STREAK";
-    ctx.fillStyle = "rgba(245,158,11,0.18)";
-    ctx.beginPath(); ctx.roundRect(650, 74, 355, 68, 34); ctx.fill();
-    ctx.strokeStyle = "rgba(245,158,11,0.5)"; ctx.lineWidth = 2; ctx.stroke();
-    ctx.fillStyle = "#fcd34d";
-    ctx.font = "700 28px JetBrains Mono, monospace";
-    ctx.fillText(streakText, 692, 118);
-
-    // Readiness Ring
-    var r = computeReadiness();
-    var cx = 240, cy = 430, rad = 145;
-    ctx.beginPath(); ctx.arc(cx, cy, rad, 0, Math.PI * 2);
-    ctx.strokeStyle = "rgba(255,255,255,0.1)"; ctx.lineWidth = 26; ctx.stroke();
-    ctx.beginPath(); ctx.arc(cx, cy, rad, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * (r.score / 100));
-    ctx.strokeStyle = pal.accent2; ctx.lineWidth = 26; ctx.lineCap = "round"; ctx.stroke();
-    ctx.fillStyle = "#ffffff";
-    ctx.font = "900 92px JetBrains Mono, monospace";
-    ctx.textAlign = "center";
-    ctx.fillText(String(r.score), cx, cy + 20);
-    ctx.fillStyle = pal.accent2;
-    ctx.font = "700 24px JetBrains Mono, monospace";
-    ctx.fillText("READINESS", cx, cy + 62);
-    ctx.textAlign = "left";
-
-    // Right stats
-    var totals = todayTotals();
-    var u = state.user || {};
-    ctx.fillStyle = "#ffffff";
-    ctx.font = "800 50px Inter, sans-serif";
-    ctx.fillText((u.name || "Lifter").slice(0, 18), 440, 360);
-    ctx.fillStyle = "rgba(255,255,255,0.65)";
-    ctx.font = "500 28px Inter, sans-serif";
-    ctx.fillText("Goal: " + (u.goal || "Build Muscle"), 440, 408);
-
-    ctx.fillStyle = pal.accent2;
-    ctx.font = "800 52px JetBrains Mono, monospace";
-    ctx.fillText(totals.protein + "g / " + (u.daily_protein_g || 110) + "g", 440, 495);
-    ctx.fillStyle = "rgba(255,255,255,0.6)";
-    ctx.font = "600 24px JetBrains Mono, monospace";
-    ctx.fillText("DAILY PROTEIN  ·  " + totals.calories + " KCAL", 440, 534);
-
-    // Latest Workout Card
-    var latestW = state.workouts[0];
-    ctx.fillStyle = "rgba(255,255,255,0.05)";
-    ctx.beginPath(); ctx.roundRect(76, 650, W - 152, 430, 36); ctx.fill();
-    ctx.strokeStyle = "rgba(255,255,255,0.12)"; ctx.lineWidth = 2; ctx.stroke();
-
-    ctx.fillStyle = pal.accent2;
-    ctx.font = "700 26px JetBrains Mono, monospace";
-    ctx.fillText("LATEST SESSION & TOP LIFTS", 120, 720);
-
-    if (latestW) {
-      ctx.fillStyle = "#ffffff";
-      ctx.font = "800 44px Inter, sans-serif";
-      ctx.fillText(String(latestW.title || "Gym Session").slice(0, 32), 120, 785);
-      var exs = parseMaybeJson(latestW.exercises || latestW.exercises_json, []).slice(0, 3);
-      var yPos = 860;
-      exs.forEach(function (ex) {
-        ctx.fillStyle = "#e2e8f0";
-        ctx.font = "600 32px Inter, sans-serif";
-        ctx.fillText("🏆 " + String(ex.name || "").slice(0, 24), 120, yPos);
-        ctx.fillStyle = pal.accent2;
-        ctx.font = "700 30px JetBrains Mono, monospace";
-        ctx.textAlign = "right";
-        ctx.fillText(ex.sets + "x" + ex.reps + (ex.weight_kg ? " · " + ex.weight_kg + "kg" : ""), W - 120, yPos);
-        ctx.textAlign = "left";
-        yPos += 66;
-      });
-    } else {
-      ctx.fillStyle = "#94a3b8";
-      ctx.font = "600 34px Inter, sans-serif";
-      ctx.fillText("Log a workout to showcase your lifts!", 120, 820);
-    }
-
-    // Footer watermark
-    ctx.fillStyle = "rgba(255,255,255,0.45)";
-    ctx.font = "600 24px JetBrains Mono, monospace";
-    ctx.fillText("POWERED BY PRANA × SARVAM AI · HIT THE GYM", 76, H - 90);
-  }
-
-  // Voice recording helper
-  async function toggleRecording(target, onStop) {
-    if (state.recorder && state.recorder.state === "recording") {
-      state.recorder.stop();
-      return;
-    }
-    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-      showToast("Microphone unavailable in this browser. Type your log instead.");
-      return;
-    }
-    try {
-      var stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-      state.recChunks = [];
-      state.recTarget = target;
-      var rec = new MediaRecorder(stream);
-      state.recorder = rec;
-      rec.ondataavailable = function (ev) { if (ev.data.size > 0) state.recChunks.push(ev.data); };
-      rec.onstop = function () {
-        stream.getTracks().forEach(function (tr) { tr.stop(); });
-        var blob = new Blob(state.recChunks, { type: rec.mimeType || "audio/webm" });
-        state.recorder = null;
-        onStop(blob);
-      };
-      rec.start();
-    } catch (e) {
-      showToast("Mic permission denied. You can type your log below.");
-    }
-  }
-
-  // Rest timer with Web Audio beep
-  function playBeep() {
-    try {
-      var ctx = new (window.AudioContext || window.webkitAudioContext)();
-      var osc = ctx.createOscillator();
-      var gain = ctx.createGain();
-      osc.type = "sine";
-      osc.frequency.value = 880;
-      gain.gain.value = 0.15;
-      osc.connect(gain);
-      gain.connect(ctx.destination);
-      osc.start();
-      osc.stop(ctx.currentTime + 0.35);
-    } catch (e) {}
-  }
-
-  function updateRestUi() {
-    var m = Math.floor(state.restLeft / 60);
-    var s = state.restLeft % 60;
-    el("restTimerDisplay").textContent = String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
-    var pct = state.restTotal > 0 ? state.restLeft / state.restTotal : 0;
-    el("restRing").style.strokeDashoffset = String(251.33 * (1 - pct));
-  }
-
-  function startRest(sec) {
-    clearInterval(state.restInterval);
-    state.restTotal = sec;
-    state.restLeft = sec;
-    updateRestUi();
-    state.restInterval = setInterval(function () {
-      state.restLeft -= 1;
-      if (state.restLeft <= 0) {
-        state.restLeft = 0;
-        clearInterval(state.restInterval);
-        updateRestUi();
-        playBeep();
-        showToast("⏱️ Rest complete! Next set!");
-      } else {
-        updateRestUi();
-      }
-    }, 1000);
-  }
-
-  // Load initial data
-  async function loadMe() {
-    try {
-      var r = await fetch("/api/me");
-      if (r.status === 401) { window.location.href = "/login"; return; }
-      var d = await r.json();
-      if (d.user) {
-        state.user = d.user;
-        if (d.user.preferred_lang) {
-          state.lang = d.user.preferred_lang;
-          document.querySelectorAll(".lang-select").forEach(function (s) { s.value = state.lang; });
-        }
-      }
-      state.workouts = d.workouts || [];
-      state.meals = d.meals || [];
-      state.coach_messages = d.coach_messages || [];
-      state.streak_days = d.streak_days || 0;
-      renderAll();
-    } catch (e) {
-      showToast("Failed to load workspace data.");
-    }
-  }
-
-  // Event wiring
-  populateLangSelects();
-  document.querySelectorAll("[data-tab]").forEach(function (b) {
-    b.onclick = function () { setTab(b.getAttribute("data-tab")); };
+function switchTab(tab) {
+  document.querySelectorAll(".tab-panel").forEach((el) => el.classList.add("hidden"));
+  const target = document.getElementById("tab-" + tab);
+  if (target) target.classList.remove("hidden");
+  document.getElementById("pageTitle").textContent = TITLES[tab] || "Prana";
+  document.querySelectorAll("[data-tab]").forEach((b) => {
+    b.classList.toggle("active", b.getAttribute("data-tab") === tab);
   });
-  document.querySelectorAll("[data-jump]").forEach(function (b) {
-    b.onclick = function () { setTab(b.getAttribute("data-jump")); };
-  });
-  setTab("today");
+  if (tab === "plans") loadPlansAndBio();
+  if (tab === "bots") loadBots();
+  if (tab === "exports") loadKeys();
+}
 
-  // Goals modal
-  el("openGoalsDesktop").onclick = function () { el("goalsModal").classList.remove("hidden"); };
-  el("openGoalsMobile").onclick = function () { el("goalsModal").classList.remove("hidden"); };
-  el("closeGoalsModal").onclick = function () { el("goalsModal").classList.add("hidden"); };
+document.querySelectorAll("[data-tab]").forEach((btn) => {
+  btn.addEventListener("click", () => switchTab(btn.getAttribute("data-tab")));
+});
+document.querySelectorAll("[data-jump]").forEach((btn) => {
+  btn.addEventListener("click", () => switchTab(btn.getAttribute("data-jump")));
+});
 
-  el("profileForm").onsubmit = async function (e) {
-    e.preventDefault();
-    var payload = {
-      goal: el("profGoal").value,
-      daily_protein_g: Number(el("profProtein").value || 110),
-      daily_calories: Number(el("profCalories").value || 2100),
-      preferred_lang: state.lang
-    };
-    var r = await fetch("/api/profile", {
+// Load main /api/me state
+async function loadMe() {
+  const r = await fetch("/api/me");
+  if (r.status === 401) { window.location.href = "/login"; return; }
+  const data = await r.json();
+  STATE.user = data.user || {};
+  STATE.workouts = data.workouts || [];
+  STATE.meals = data.meals || [];
+  STATE.plans = data.training_plans || [];
+  STATE.biometrics = data.biometrics || [];
+  const s = data.summary || data.today || {};
+  const pTarget = Number(STATE.user.protein_target_g || s.protein_target_g || 140);
+  const cTarget = Number(STATE.user.calorie_target || s.calorie_target || 2200);
+  const pVal = Number(s.protein_g ?? STATE.meals.reduce((a, m) => a + Number(m.protein_g || 0), 0));
+  const cVal = Number(s.calories ?? STATE.meals.reduce((a, m) => a + Number(m.calories || 0), 0));
+  const vVal = Number(s.volume_kg ?? STATE.workouts.reduce((a, w) => a + Number(w.volume_kg || 0), 0));
+  const readiness = Number(s.readiness_score || s.readiness || 88);
+  STATE.summary = { readiness, protein_g: pVal, calories: cVal, volume_kg: vVal, protein_target: pTarget, calorie_target: cTarget };
+
+  document.getElementById("userName").textContent = STATE.user.name || "Athlete";
+  document.getElementById("userEmail").textContent = STATE.user.email || "";
+  document.getElementById("userGoalBadge").textContent = STATE.user.goal || "Lean Muscle";
+  if (STATE.user.preferred_lang) document.getElementById("langSelect").value = STATE.user.preferred_lang;
+
+  // Update rings (circumference = 2 * pi * 34 = 213.6)
+  const C = 213.6;
+  document.getElementById("readinessScore").textContent = readiness;
+  document.getElementById("readinessRing").style.strokeDashoffset = C * (1 - Math.min(1, readiness / 100));
+  document.getElementById("readinessStatus").textContent = readiness >= 80 ? "Prime to Lift" : readiness >= 60 ? "Moderate Session" : "Active Recovery";
+
+  document.getElementById("proteinVal").textContent = Math.round(pVal) + "g";
+  document.getElementById("proteinTargetLabel").textContent = \`\${Math.round(pVal)}g / \${pTarget}g\`;
+  document.getElementById("proteinRing").style.strokeDashoffset = C * (1 - Math.min(1, pVal / Math.max(1, pTarget)));
+
+  document.getElementById("calVal").textContent = Math.round(cVal);
+  document.getElementById("calTargetLabel").textContent = \`\${Math.round(cVal).toLocaleString("en-IN")} / \${cTarget.toLocaleString("en-IN")} kcal\`;
+  document.getElementById("calorieRing").style.strokeDashoffset = C * (1 - Math.min(1, cVal / Math.max(1, cTarget)));
+  document.getElementById("volumeLabel").textContent = \`\${Math.round(vVal).toLocaleString("en-IN")} kg volume\`;
+
+  renderWorkouts();
+  renderMeals();
+  renderPlans();
+  renderBiometrics();
+}
+
+function renderWorkouts() {
+  const html = STATE.workouts.length ? STATE.workouts.map((w) => \`
+    <div class="p-3 rounded-xl bg-[#FAFAFA] border border-gray-200 flex items-center justify-between gap-3">
+      <div>
+        <div class="font-semibold text-gray-900 flex items-center gap-2">
+          <span>\${esc(w.exercise || w.title || "Workout")}</span>
+          \${w.is_pr ? '<span class="px-1.5 py-0.5 rounded bg-teal-50 border border-teal-200 text-[#0F766E] font-mono text-[10px]">PR</span>' : ""}
+        </div>
+        <div class="text-[11px] text-gray-500 font-mono tabular mt-0.5">
+          \${Number(w.sets || 0)} sets × \${Number(w.reps || 0)} reps @ \${Number(w.weight_kg || 0)}kg · Vol \${Math.round(Number(w.volume_kg || 0))}kg
+        </div>
+      </div>
+      <div class="text-right font-mono text-[11px] text-[#0F766E] tabular">
+        \${w.est_1rm_kg ? "1RM " + Math.round(w.est_1rm_kg) + "kg" : ""}
+      </div>
+    </div>\`).join("") : '<div class="text-gray-500 py-4 text-center">No sets logged yet. Dictate your first set in Gym Log.</div>';
+  document.getElementById("homeWorkoutsList").innerHTML = STATE.workouts.slice(0, 5).length ? html : html;
+  document.getElementById("gymHistoryList").innerHTML = html;
+}
+
+function renderMeals() {
+  const html = STATE.meals.length ? STATE.meals.map((m) => \`
+    <div class="p-3 rounded-xl bg-[#FAFAFA] border border-gray-200 flex items-center justify-between gap-3">
+      <div>
+        <div class="font-semibold text-gray-900">\${esc(m.meal_name || m.title || "Indian Meal")}</div>
+        <div class="text-[11px] text-gray-500 font-mono tabular mt-0.5">
+          \${Math.round(Number(m.calories || 0))} kcal · P \${Math.round(Number(m.protein_g || 0))}g · C \${Math.round(Number(m.carbs_g || 0))}g · F \${Math.round(Number(m.fat_g || 0))}g
+        </div>
+      </div>
+      <span class="px-2 py-0.5 rounded-full bg-teal-50 border border-teal-200 text-[#0F766E] font-mono text-[10px] tabular">\${Math.round(Number(m.protein_g || 0))}g P</span>
+    </div>\`).join("") : '<div class="text-gray-500 py-4 text-center">No meals scanned yet. Snap a thali photo in Thali AI.</div>';
+  document.getElementById("homeMealsList").innerHTML = html;
+  document.getElementById("thaliHistoryList").innerHTML = html;
+}
+
+// Semantic Search
+document.getElementById("searchForm").onsubmit = async (e) => {
+  e.preventDefault();
+  const q = document.getElementById("searchInput").value.trim();
+  if (!q) return;
+  const box = document.getElementById("searchResults");
+  box.classList.remove("hidden");
+  box.innerHTML = '<div class="text-gray-500">Searching with EmbedGemma 2...</div>';
+  try {
+    const r = await fetch("/api/search", {
       method: "POST",
       headers: { "content-type": "application/json" },
-      body: JSON.stringify(payload)
+      body: JSON.stringify({ query: q })
     });
-    if (r.ok) {
-      state.user = Object.assign({}, state.user, payload);
-      el("goalsModal").classList.add("hidden");
-      renderAll();
-      showToast("Targets saved!");
-    } else {
-      showToast("Could not save profile.");
-    }
-  };
-
-  async function doLogout() {
-    await fetch("/api/auth/logout", { method: "POST" });
-    window.location.href = "/login";
+    const d = await r.json();
+    const items = d.results || d.matches || [];
+    box.innerHTML = items.length ? items.map((it) => \`
+      <div class="p-3 rounded-xl bg-[#FAFAFA] border border-gray-200 flex items-center justify-between gap-2">
+        <div>
+          <span class="font-mono text-[10px] uppercase text-[#0F766E] mr-2">\${esc(it.type || "match")}</span>
+          <span class="font-semibold text-gray-900">\${esc(it.title || it.exercise || it.meal_name || it.text || "")}</span>
+        </div>
+        <span class="font-mono text-[10px] text-gray-500 tabular">\${it.score ? Math.round(it.score * 100) + "%" : ""}</span>
+      </div>\`).join("") : '<div class="text-gray-500">No semantic matches found.</div>';
+  } catch {
+    box.innerHTML = '<div class="text-rose-600">Search failed.</div>';
   }
-  el("logoutDesktop").onclick = doLogout;
-  el("logoutMobile").onclick = doLogout;
+};
 
-  // Delete handlers (delegated)
-  document.addEventListener("click", async function (e) {
-    var wkBtn = e.target.closest("[data-del-wk]");
-    if (wkBtn) {
-      var id = wkBtn.getAttribute("data-del-wk");
-      var r = await fetch("/api/workouts/" + encodeURIComponent(id), { method: "DELETE" });
-      if (r.ok) { showToast("Workout deleted"); loadMe(); }
-      return;
-    }
-    var mlBtn = e.target.closest("[data-del-ml]");
-    if (mlBtn) {
-      var mid = mlBtn.getAttribute("data-del-ml");
-      var r2 = await fetch("/api/meals/" + encodeURIComponent(mid), { method: "DELETE" });
-      if (r2.ok) { showToast("Meal deleted"); loadMe(); }
-    }
-  });
-
-  // Semantic Search
-  el("searchForm").onsubmit = async function (e) {
-    e.preventDefault();
-    var q = el("searchInput").value.trim();
-    if (!q) return;
-    var box = el("searchResults");
-    box.classList.remove("hidden");
-    box.innerHTML = '<div class="text-xs text-slate-400 font-mono">Searching with EmbeddingGemma 2...</div>';
-    try {
-      var r = await fetch("/api/search", {
-        method: "POST",
-        headers: { "content-type": "application/json" },
-        body: JSON.stringify({ query: q })
-      });
-      var d = await r.json();
-      var res = d.results || [];
-      if (!res.length) {
-        box.innerHTML = '<div class="text-xs text-slate-500">No matching logs found.</div>';
-        return;
-      }
-      box.innerHTML = res.map(function (item) {
-        var pct = Math.round(Number(item.score || 0) * 100);
-        return '<div class="flex items-center justify-between px-3 py-2 rounded-xl bg-white/[0.04] border border-white/[0.07] text-xs">' +
-          '<div><span class="uppercase font-mono text-[10px] text-emerald-400 mr-2">' + esc(item.type) + '</span><span class="text-white font-semibold">' + esc(item.title) + '</span> <span class="text-slate-500">· ' + esc(item.date || "") + '</span></div>' +
-          '<span class="font-mono text-[11px] text-cyan-300">' + pct + '%</span>' +
-        '</div>';
-      }).join("");
-    } catch (err) {
-      box.innerHTML = '<div class="text-xs text-rose-400">Search error.</div>';
-    }
-  };
-
-  // Meal file preview
-  function showMealPreview(file, label) {
-    if (!file) return;
-    el("mealFilePreview").classList.remove("hidden");
-    el("mealFileName").textContent = file.name;
-    el("mealFileType").textContent = label;
-    if (file.type && file.type.indexOf("image/") === 0) {
-      el("mealThumb").src = URL.createObjectURL(file);
-      el("mealThumb").classList.remove("hidden");
-    } else {
-      el("mealThumb").classList.add("hidden");
-    }
+// Voice Recorder Helper
+async function recordShortVoice(btnLabelEl, onBlob) {
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+    showToast("Microphone unavailable in this browser", "err");
+    return;
   }
-  el("mealImageInput").onchange = function () {
-    el("mealDocInput").value = "";
-    showMealPreview(this.files[0], "Gemma 4 Vision · Thali Photo");
-  };
-  el("mealDocInput").onchange = function () {
-    el("mealImageInput").value = "";
-    showMealPreview(this.files[0], "Sarvam Document AI · Lab/Label");
-  };
-  el("clearMealFiles").onclick = function () {
-    el("mealImageInput").value = "";
-    el("mealDocInput").value = "";
-    state.mealAudioBlob = null;
-    el("mealFilePreview").classList.add("hidden");
-  };
-  document.querySelectorAll(".meal-chip").forEach(function (c) {
-    c.onclick = function () { el("mealText").value = c.getAttribute("data-text"); };
-  });
-
-  el("mealMicBtn").onclick = function () {
-    var btn = el("mealMicBtn");
-    if (state.recorder && state.recorder.state === "recording") {
-      state.recorder.stop();
-      btn.textContent = "🎙️ Speak Meal";
-      btn.classList.remove("recording-pulse");
-      return;
-    }
-    btn.textContent = "⏹ Stop Recording";
-    btn.classList.add("recording-pulse");
-    toggleRecording("meal", function (blob) {
-      state.mealAudioBlob = blob;
-      btn.textContent = "✓ Voice Ready";
-      btn.classList.remove("recording-pulse");
-      showToast("Voice note captured! Tap Scan & Score.");
-    });
-  };
-
-  el("mealForm").onsubmit = async function (e) {
-    e.preventDefault();
-    var btn = el("mealSubmitBtn");
-    var fd = new FormData();
-    if (el("mealImageInput").files[0]) fd.append("image", el("mealImageInput").files[0]);
-    if (el("mealDocInput").files[0]) fd.append("doc", el("mealDocInput").files[0]);
-    if (state.mealAudioBlob) fd.append("audio", state.mealAudioBlob, "meal.webm");
-    var txt = el("mealText").value.trim();
-    if (txt) fd.append("text", txt);
-    fd.append("language", state.lang);
-    fd.append("generate_audio", el("mealAudioToggle").checked ? "1" : "0");
-
-    if (!el("mealImageInput").files[0] && !el("mealDocInput").files[0] && !state.mealAudioBlob && !txt) {
-      showToast("Add a photo, lab PDF, voice note, or description first.");
-      return;
-    }
-
-    btn.disabled = true;
-    btn.textContent = "⏳ Scanning...";
-    try {
-      var r = await fetch("/api/meal/scan", { method: "POST", body: fd });
-      var d = await r.json();
-      if (!r.ok) { showToast(d.error || "Scan failed"); return; }
-      var m = d.saved_meal || {};
-      var rc = el("mealResultCard");
-      rc.classList.remove("hidden");
-      rc.innerHTML =
-        '<div class="flex items-center justify-between"><span class="text-[10px] font-mono uppercase text-emerald-400">Scan Complete · ' + esc(d.detected_lang || state.lang) + '</span><span class="text-xs font-mono text-white">' + (m.calories || 0) + ' kcal</span></div>' +
-        '<div class="text-base font-extrabold text-white">' + esc(m.meal_name || "Analyzed Meal / Report") + '</div>' +
-        '<div class="grid grid-cols-3 gap-2 text-center font-mono text-xs">' +
-          '<div class="p-2 rounded-xl bg-emerald-500/15 text-emerald-300 font-bold">' + (m.protein_g || 0) + 'g P</div>' +
-          '<div class="p-2 rounded-xl bg-white/[0.05] text-white">' + (m.carbs_g || 0) + 'g C</div>' +
-          '<div class="p-2 rounded-xl bg-white/[0.05] text-white">' + (m.fat_g || 0) + 'g F</div>' +
-        '</div>' +
-        (d.localized_brief ? '<p class="text-xs text-slate-200 leading-relaxed">' + esc(d.localized_brief) + '</p>' : '') +
-        (d.vision_raw ? '<details class="text-[11px] text-slate-400"><summary class="cursor-pointer text-cyan-400">View Vision / OCR details</summary><pre class="whitespace-pre-wrap mt-1 p-2 rounded-lg bg-slate-950">' + esc(d.vision_raw) + '</pre></details>' : '') +
-        audioPlayerHtml(d.audio_b64);
-
-      state.mealAudioBlob = null;
-      el("mealText").value = "";
-      el("mealImageInput").value = "";
-      el("mealDocInput").value = "";
-      el("mealFilePreview").classList.add("hidden");
-      el("mealMicBtn").textContent = "🎙️ Speak Meal";
-      showToast("Meal logged & scored!");
-      loadMe();
-    } catch (err) {
-      showToast("Network error during scan.");
-    } finally {
-      btn.disabled = false;
-      btn.textContent = "Scan & Score →";
-    }
-  };
-
-  // Workout voice & submit
-  document.querySelectorAll(".wk-chip").forEach(function (c) {
-    c.onclick = function () { el("workoutText").value = c.getAttribute("data-text"); };
-  });
-  document.querySelectorAll(".rest-preset").forEach(function (b) {
-    b.onclick = function () { startRest(Number(b.getAttribute("data-sec") || 90)); };
-  });
-  el("restStopBtn").onclick = function () {
-    clearInterval(state.restInterval);
-    state.restLeft = state.restTotal;
-    updateRestUi();
-  };
-
-  el("workoutMicBtn").onclick = function () {
-    var btn = el("workoutMicBtn");
-    if (state.recorder && state.recorder.state === "recording") {
-      state.recorder.stop();
-      btn.classList.remove("recording-pulse");
-      el("workoutMicIcon").textContent = "🎙️";
-      el("workoutMicText").textContent = "Tap";
-      return;
-    }
-    btn.classList.add("recording-pulse");
-    el("workoutMicIcon").textContent = "⏹";
-    el("workoutMicText").textContent = "Stop";
-    el("workoutMicStatus").textContent = "Listening... tap again to stop";
-    toggleRecording("workout", function (blob) {
-      state.workoutAudioBlob = blob;
-      btn.classList.remove("recording-pulse");
-      el("workoutMicIcon").textContent = "✓";
-      el("workoutMicText").textContent = "Ready";
-      el("workoutMicStatus").textContent = "Voice recorded! Tap Log Workout →";
-    });
-  };
-
-  el("workoutForm").onsubmit = async function (e) {
-    e.preventDefault();
-    var btn = el("workoutSubmitBtn");
-    var txt = el("workoutText").value.trim();
-    if (!txt && !state.workoutAudioBlob) {
-      showToast("Speak or type your workout sets first.");
-      return;
-    }
-    var fd = new FormData();
-    if (state.workoutAudioBlob) fd.append("audio", state.workoutAudioBlob, "workout.webm");
-    if (txt) fd.append("text", txt);
-    fd.append("language", state.lang);
-    fd.append("generate_audio", el("workoutAudioToggle").checked ? "1" : "0");
-
-    btn.disabled = true;
-    btn.textContent = "⏳ Scoring...";
-    try {
-      var r = await fetch("/api/workout/log", { method: "POST", body: fd });
-      var d = await r.json();
-      if (!r.ok) { showToast(d.error || "Workout log failed"); return; }
-      var w = d.saved_workout || {};
-      var rc = el("workoutResultCard");
-      rc.classList.remove("hidden");
-      rc.innerHTML =
-        '<div class="flex items-center justify-between"><span class="text-[10px] font-mono uppercase text-emerald-400">Logged · ' + esc(d.detected_lang || state.lang) + '</span><span class="text-xs font-mono text-amber-300">🏆 PR Check Live</span></div>' +
-        '<div class="text-base font-extrabold text-white">' + esc(w.title || "Workout Saved") + '</div>' +
-        (d.transcript ? '<div class="text-[11px] text-slate-400 italic">"' + esc(d.transcript) + '"</div>' : '') +
-        (d.localized_brief ? '<p class="text-xs text-slate-200 leading-relaxed">' + esc(d.localized_brief) + '</p>' : '') +
-        audioPlayerHtml(d.audio_b64);
-
-      state.workoutAudioBlob = null;
-      el("workoutText").value = "";
-      el("workoutMicIcon").textContent = "🎙️";
-      el("workoutMicText").textContent = "Tap";
-      el("workoutMicStatus").textContent = "Speak sets in Hindi, Marathi, Tamil or Hinglish";
-      showToast("Workout logged!");
-      loadMe();
-    } catch (err) {
-      showToast("Network error logging workout.");
-    } finally {
-      btn.disabled = false;
-      btn.textContent = "Log Workout →";
-    }
-  };
-
-  // Voice Coach
-  async function sendCoach(question, audioBlob) {
-    var btn = el("coachSendBtn");
-    var fd = new FormData();
-    if (audioBlob) fd.append("audio", audioBlob, "coach.webm");
-    if (question) fd.append("question", question);
-    fd.append("language", state.lang);
-
-    state.coach_messages.push({ role: "user", content: question || "🎙️ Voice question..." });
-    renderCoachMessages();
-    btn.disabled = true;
-    btn.textContent = "...";
-    try {
-      var r = await fetch("/api/coach", { method: "POST", body: fd });
-      var d = await r.json();
-      if (!r.ok) { showToast(d.error || "Coach error"); return; }
-      if (d.transcript && !question) {
-        state.coach_messages[state.coach_messages.length - 1].content = d.transcript;
-      }
-      state.coach_messages.push({ role: "assistant", content: d.answer || "Keep pushing!", audio_b64: d.audio_b64 });
-      renderCoachMessages();
-    } catch (err) {
-      showToast("Coach connection failed.");
-    } finally {
-      btn.disabled = false;
-      btn.textContent = "Ask →";
-    }
-  }
-
-  el("coachForm").onsubmit = function (e) {
-    e.preventDefault();
-    var q = el("coachInput").value.trim();
-    if (!q) return;
-    el("coachInput").value = "";
-    sendCoach(q, null);
-  };
-  document.querySelectorAll(".coach-chip").forEach(function (c) {
-    c.onclick = function () { sendCoach(c.getAttribute("data-q"), null); };
-  });
-  el("coachMicBtn").onclick = function () {
-    var btn = el("coachMicBtn");
-    if (state.recorder && state.recorder.state === "recording") {
-      state.recorder.stop();
-      btn.classList.remove("recording-pulse");
-      el("coachMicLabel").textContent = "Talk to Coach";
-      return;
-    }
-    btn.classList.add("recording-pulse");
-    el("coachMicLabel").textContent = "Stop & Send";
-    toggleRecording("coach", function (blob) {
-      btn.classList.remove("recording-pulse");
-      el("coachMicLabel").textContent = "Talk to Coach";
-      sendCoach("", blob);
-    });
-  };
-
-  // Flex Card controls
-  document.querySelectorAll(".flex-theme").forEach(function (b) {
-    b.onclick = function () {
-      state.flexTheme = b.getAttribute("data-theme");
-      document.querySelectorAll(".flex-theme").forEach(function (x) {
-        x.className = "flex-theme px-3 py-1.5 rounded-lg bg-white/[0.05] border border-white/10 text-slate-300 text-xs font-semibold";
-      });
-      b.className = "flex-theme px-3 py-1.5 rounded-lg bg-emerald-500/20 border border-emerald-400/50 text-emerald-300 text-xs font-semibold";
-      drawFlexCard();
+  const orig = btnLabelEl.textContent;
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    const rec = new MediaRecorder(stream);
+    const chunks = [];
+    rec.ondataavailable = (ev) => { if (ev.data.size) chunks.push(ev.data); };
+    rec.onstop = () => {
+      stream.getTracks().forEach((t) => t.stop());
+      btnLabelEl.textContent = orig;
+      onBlob(new Blob(chunks, { type: "audio/webm" }));
     };
+    btnLabelEl.textContent = "Listening (5s)...";
+    rec.start();
+    setTimeout(() => { if (rec.state !== "inactive") rec.stop(); }, 5000);
+  } catch {
+    btnLabelEl.textContent = orig;
+    showToast("Microphone permission denied", "err");
+  }
+}
+
+// Gym Log Submit + Voice + Chips
+document.querySelectorAll(".gym-chip").forEach((b) => {
+  b.addEventListener("click", () => { document.getElementById("gymTextInput").value = b.getAttribute("data-text"); });
+});
+
+async function submitWorkout(blob, text) {
+  const btn = document.getElementById("gymSubmitBtn");
+  btn.disabled = true;
+  btn.textContent = "Logging with Sarvam AI...";
+  try {
+    const fd = new FormData();
+    if (blob) fd.append("audio", blob, "set.webm");
+    if (text) fd.append("text", text);
+    fd.append("language", document.getElementById("langSelect").value);
+    const r = await fetch("/api/workout/log", { method: "POST", body: fd });
+    const d = await r.json();
+    if (!r.ok) throw new Error(d.error || "Failed to log workout");
+    const box = document.getElementById("gymFeedbackBox");
+    box.classList.remove("hidden");
+    box.innerHTML = \`<div class="font-semibold text-gray-900">\${esc(d.coach_note || d.reply || "Workout logged to Cloud D1.")}</div>\${renderAudioBtn(d.audio_b64)}\`;
+    if (d.audio_b64) playB64Audio(d.audio_b64);
+    document.getElementById("gymTextInput").value = "";
+    showToast("Workout logged to Cloud D1");
+    await loadMe();
+  } catch (err) {
+    showToast(err.message, "err");
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "Log Workout & Check PR";
+  }
+}
+
+document.getElementById("gymLogForm").onsubmit = (e) => {
+  e.preventDefault();
+  const txt = document.getElementById("gymTextInput").value.trim();
+  if (!txt) return;
+  submitWorkout(null, txt);
+};
+document.getElementById("gymVoiceBtn").onclick = () => {
+  recordShortVoice(document.getElementById("gymVoiceLabel"), (blob) => submitWorkout(blob, ""));
+};
+
+// Rest Timer
+function formatSec(s) {
+  const m = String(Math.floor(s / 60)).padStart(2, "0");
+  const r = String(s % 60).padStart(2, "0");
+  return m + ":" + r;
+}
+document.querySelectorAll(".rest-preset").forEach((b) => {
+  b.addEventListener("click", () => {
+    clearInterval(STATE.restInterval);
+    STATE.restInterval = null;
+    STATE.restSec = Number(b.getAttribute("data-rest"));
+    document.getElementById("restTimerDisplay").textContent = formatSec(STATE.restSec);
+    document.getElementById("restTimerState").textContent = "Ready";
   });
-
-  el("downloadFlexBtn").onclick = function () {
-    drawFlexCard();
-    var a = document.createElement("a");
-    a.download = "prana-flex-card.png";
-    a.href = el("flexCanvas").toDataURL("image/png");
-    a.click();
-    showToast("Flex Card PNG downloaded!");
-  };
-
-  el("shareFlexBtn").onclick = async function () {
-    drawFlexCard();
-    var c = el("flexCanvas");
-    if (navigator.share && c.toBlob) {
-      c.toBlob(async function (blob) {
-        try {
-          var file = new File([blob], "prana-flex-card.png", { type: "image/png" });
-          await navigator.share({ title: "My Prana Gym Flex", text: "Crushing my streak with Prana AI!", files: [file] });
-        } catch (e) {
-          el("downloadFlexBtn").click();
-        }
-      }, "image/png");
-    } else {
-      el("downloadFlexBtn").click();
+});
+document.getElementById("restStartBtn").onclick = () => {
+  if (STATE.restInterval) return;
+  document.getElementById("restTimerState").textContent = "Resting...";
+  STATE.restInterval = setInterval(() => {
+    STATE.restSec = Math.max(0, STATE.restSec - 1);
+    document.getElementById("restTimerDisplay").textContent = formatSec(STATE.restSec);
+    if (STATE.restSec === 0) {
+      clearInterval(STATE.restInterval);
+      STATE.restInterval = null;
+      document.getElementById("restTimerState").textContent = "Next Set Ready";
+      showToast("Rest complete — hit your next set!");
     }
-  };
+  }, 1000);
+};
+document.getElementById("restResetBtn").onclick = () => {
+  clearInterval(STATE.restInterval);
+  STATE.restInterval = null;
+  STATE.restSec = 90;
+  document.getElementById("restTimerDisplay").textContent = formatSec(90);
+  document.getElementById("restTimerState").textContent = "Ready";
+};
 
-  updateRestUi();
-  loadMe();
-})();
+// Thali AI Scanner
+document.getElementById("thaliForm").onsubmit = async (e) => {
+  e.preventDefault();
+  const btn = document.getElementById("thaliSubmitBtn");
+  const file = document.getElementById("thaliFileInput").files[0];
+  const text = document.getElementById("thaliTextInput").value.trim();
+  if (!file && !text) { showToast("Add a thali photo, PDF, or description", "err"); return; }
+  btn.disabled = true;
+  btn.textContent = "Scanning with Gemma 4...";
+  try {
+    const fd = new FormData();
+    if (file) fd.append("file", file);
+    if (text) fd.append("text", text);
+    fd.append("language", document.getElementById("langSelect").value);
+    const r = await fetch("/api/meal/scan", { method: "POST", body: fd });
+    const d = await r.json();
+    if (!r.ok) throw new Error(d.error || "Scan failed");
+    const m = d.meal || d;
+    const box = document.getElementById("thaliResultBox");
+    box.classList.remove("hidden");
+    box.innerHTML = \`
+      <div class="font-semibold text-gray-900">\${esc(m.meal_name || "Scanned Thali")} — \${Math.round(Number(m.calories || 0))} kcal · \${Math.round(Number(m.protein_g || 0))}g Protein</div>
+      <div class="text-gray-600">\${esc(d.coach_note || m.notes || "")}</div>
+      \${renderAudioBtn(d.audio_b64)}\`;
+    document.getElementById("thaliFileInput").value = "";
+    document.getElementById("thaliTextInput").value = "";
+    showToast("Thali macros saved to Cloud D1");
+    await loadMe();
+  } catch (err) {
+    showToast(err.message, "err");
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "Scan Thali Macros";
+  }
+};
+
+// Plans & Biometrics
+async function loadPlansAndBio() {
+  try {
+    const [pr, br] = await Promise.all([fetch("/api/plans"), fetch("/api/biometrics")]);
+    if (pr.ok) { const pd = await pr.json(); STATE.plans = pd.training_plans || []; }
+    if (br.ok) { const bd = await br.json(); STATE.biometrics = bd.biometrics || []; }
+    renderPlans();
+    renderBiometrics();
+  } catch {}
+}
+
+function renderPlans() {
+  document.getElementById("plansCountBadge").textContent = \`\${STATE.plans.length} plan\${STATE.plans.length === 1 ? "" : "s"}\`;
+  const el = document.getElementById("plansList");
+  if (!STATE.plans.length) {
+    el.innerHTML = '<div class="text-gray-500 py-4 text-center">No plans yet. Generate your first 4-week progressive overload split above.</div>';
+    return;
+  }
+  el.innerHTML = STATE.plans.map((p) => \`
+    <div class="p-4 rounded-2xl bg-[#FAFAFA] border border-gray-200 space-y-2.5">
+      <div class="flex flex-wrap items-start justify-between gap-2">
+        <div>
+          <div class="font-bold text-gray-900 text-sm">\${esc(p.name)}</div>
+          <div class="text-[11px] font-mono text-[#0F766E] mt-0.5">\${esc(p.split_type)} · \${Number(p.days_per_week || 4)} days/wk · \${esc(p.goal)}</div>
+        </div>
+        <button type="button" onclick="deletePlan('\${esc(p.id)}')" class="px-2.5 py-1 rounded-lg bg-white hover:bg-rose-50 border border-gray-200 text-rose-600 text-[11px] font-medium">Delete</button>
+      </div>
+      \${p.summary ? \`<p class="text-xs text-gray-600 leading-relaxed">\${esc(p.summary)}</p>\` : ""}
+      \${p.progression_rule ? \`<div class="p-2.5 rounded-xl bg-white border border-gray-200 text-[11px] text-gray-700"><span class="font-mono font-semibold text-[#0F766E]">Progression:</span> \${esc(p.progression_rule)}</div>\` : ""}
+      \${(p.weekly_schedule || []).length ? \`<div class="grid sm:grid-cols-2 gap-2 pt-1">\${p.weekly_schedule.map((d) => \`
+        <div class="p-2.5 rounded-xl bg-white border border-gray-200">
+          <div class="font-semibold text-gray-900 text-[11px]">\${esc(d.day || d.name || "Day")}: \${esc(d.focus || "")}</div>
+          <div class="text-[11px] text-gray-500 mt-1">\${esc(Array.isArray(d.exercises) ? d.exercises.map((x) => typeof x === "string" ? x : (x.name || "")).join(", ") : (d.exercises || ""))}</div>
+        </div>\`).join("")}</div>\` : ""}
+    </div>\`).join("");
+}
+
+window.deletePlan = async (id) => {
+  await fetch("/api/plans/" + encodeURIComponent(id), { method: "DELETE" });
+  showToast("Plan removed");
+  loadPlansAndBio();
+};
+
+document.getElementById("planGenForm").onsubmit = async (e) => {
+  e.preventDefault();
+  const btn = document.getElementById("planGenBtn");
+  btn.disabled = true;
+  btn.textContent = "Generating with Sarvam 105B...";
+  try {
+    const r = await fetch("/api/plans/generate", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({
+        goal: document.getElementById("planGoal").value.trim(),
+        days_per_week: Number(document.getElementById("planDays").value),
+        equipment: document.getElementById("planEquip").value.trim(),
+        diet_pref: document.getElementById("planDiet").value.trim(),
+        language: document.getElementById("langSelect").value,
+      })
+    });
+    const d = await r.json();
+    if (!r.ok) throw new Error(d.error || "Plan generation failed");
+    showToast("4-week AI split generated!");
+    await loadPlansAndBio();
+  } catch (err) {
+    showToast(err.message, "err");
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "Generate 4-Week AI Split";
+  }
+};
+
+function renderBiometrics() {
+  const el = document.getElementById("bioHistoryList");
+  if (!STATE.biometrics.length) {
+    el.innerHTML = '<div class="text-gray-500">No biometrics logged yet.</div>';
+    return;
+  }
+  el.innerHTML = STATE.biometrics.slice(0, 7).map((b) => \`
+    <div class="flex items-center justify-between py-1.5 border-b border-gray-100 font-mono text-[11px] tabular">
+      <span class="text-gray-500">\${esc(b.logged_date)}</span>
+      <span class="text-gray-900">\${Number(b.weight_kg || 0)}kg · \${Number(b.sleep_hours || 0)}h · \${Number(b.water_liters || 0)}L · \${Number(b.steps || 0).toLocaleString("en-IN")} steps</span>
+    </div>\`).join("");
+}
+
+document.getElementById("bioForm").onsubmit = async (e) => {
+  e.preventDefault();
+  const r = await fetch("/api/biometrics", {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({
+      weight_kg: Number(document.getElementById("bioWeight").value),
+      sleep_hours: Number(document.getElementById("bioSleep").value),
+      water_liters: Number(document.getElementById("bioWater").value),
+      steps: Number(document.getElementById("bioSteps").value),
+    })
+  });
+  if (r.ok) {
+    showToast("Biometrics saved to Cloud D1");
+    loadPlansAndBio();
+  } else {
+    showToast("Could not save biometrics", "err");
+  }
+};
+
+// Voice Coach
+async function sendCoach(blob, text) {
+  const feed = document.getElementById("coachFeed");
+  if (text) {
+    feed.innerHTML += \`<div class="flex justify-end"><div class="max-w-[80%] rounded-2xl rounded-tr-sm bg-teal-50 border border-teal-200 px-3.5 py-2.5 text-gray-900">\${esc(text)}</div></div>\`;
+  }
+  const fd = new FormData();
+  if (blob) fd.append("audio", blob, "coach.webm");
+  if (text) fd.append("message", text);
+  fd.append("language", document.getElementById("langSelect").value);
+  const r = await fetch("/api/coach", { method: "POST", body: fd });
+  const d = await r.json();
+  feed.innerHTML += \`<div class="flex justify-start"><div class="max-w-[85%] rounded-2xl rounded-tl-sm bg-white border border-gray-200 px-3.5 py-2.5 text-gray-800 space-y-2"><div>\${esc(d.reply || d.error || "No response")}</div>\${renderAudioBtn(d.audio_b64)}</div></div>\`;
+  feed.scrollTop = feed.scrollHeight;
+  if (d.audio_b64) playB64Audio(d.audio_b64);
+}
+document.getElementById("coachForm").onsubmit = (e) => {
+  e.preventDefault();
+  const inp = document.getElementById("coachInput");
+  const txt = inp.value.trim();
+  if (!txt) return;
+  inp.value = "";
+  sendCoach(null, txt);
+};
+document.getElementById("coachVoiceBtn").onclick = () => {
+  recordShortVoice(document.getElementById("coachVoiceLabel"), (blob) => sendCoach(blob, ""));
+};
+
+// Bots & Channels
+async function loadBots() {
+  const r = await fetch("/api/bots");
+  if (!r.ok) return;
+  const d = await r.json();
+  STATE.bots = d.bots || [];
+  const totalEvents = STATE.bots.reduce((a, b) => a + Number(b.events_count || 0), 0);
+  document.getElementById("botEventsStat").textContent = \`\${totalEvents} webhook event\${totalEvents === 1 ? "" : "s"}\`;
+  syncBotForm();
+}
+function syncBotForm() {
+  const plat = document.getElementById("botPlatformSelect").value;
+  const bot = STATE.bots.find((b) => b.platform === plat);
+  document.getElementById("botWebhookUrl").value = bot ? bot.webhook_url : "";
+  document.getElementById("botChatIdInput").value = bot ? (bot.chat_id || "") : "";
+  document.getElementById("botTokenInput").value = "";
+}
+document.getElementById("botPlatformSelect").onchange = syncBotForm;
+document.getElementById("copyWebhookBtn").onclick = () => {
+  navigator.clipboard.writeText(document.getElementById("botWebhookUrl").value);
+  showToast("Webhook URL copied");
+};
+document.getElementById("botConfigForm").onsubmit = async (e) => {
+  e.preventDefault();
+  const r = await fetch("/api/bots", {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({
+      platform: document.getElementById("botPlatformSelect").value,
+      bot_token: document.getElementById("botTokenInput").value.trim() || undefined,
+      chat_id: document.getElementById("botChatIdInput").value.trim(),
+      enabled: true,
+    })
+  });
+  if (r.ok) { showToast("Bot configuration saved"); loadBots(); }
+};
+document.getElementById("rotateSecretBtn").onclick = async () => {
+  const r = await fetch("/api/bots", {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ platform: document.getElementById("botPlatformSelect").value, rotate_secret: true })
+  });
+  if (r.ok) { showToast("Webhook secret rotated"); loadBots(); }
+};
+
+document.getElementById("botSimForm").onsubmit = async (e) => {
+  e.preventDefault();
+  const inp = document.getElementById("botSimInput");
+  const msg = inp.value.trim();
+  if (!msg) return;
+  inp.value = "";
+  const feed = document.getElementById("botSimFeed");
+  feed.innerHTML += \`<div class="flex justify-end"><div class="max-w-[80%] rounded-2xl rounded-tr-sm bg-teal-50 border border-teal-200 px-3.5 py-2.5 text-gray-900">\${esc(msg)}</div></div>\`;
+  const btn = document.getElementById("botSimBtn");
+  btn.disabled = true;
+  try {
+    const r = await fetch("/api/bots/simulate", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({
+        platform: document.getElementById("botPlatformSelect").value,
+        message: msg,
+        language: document.getElementById("langSelect").value,
+      })
+    });
+    const d = await r.json();
+    feed.innerHTML += \`<div class="flex justify-start"><div class="max-w-[85%] rounded-2xl rounded-tl-sm bg-white border border-gray-200 px-3.5 py-2.5 text-gray-800 space-y-2"><div>\${esc(d.reply || d.error || "Processed")}</div>\${renderAudioBtn(d.audio_b64)}</div></div>\`;
+    feed.scrollTop = feed.scrollHeight;
+    if (d.audio_b64) playB64Audio(d.audio_b64);
+    loadBots();
+    loadMe();
+  } finally {
+    btn.disabled = false;
+  }
+};
+
+// Exports & API Keys
+async function loadKeys() {
+  const r = await fetch("/api/keys");
+  if (!r.ok) return;
+  const d = await r.json();
+  STATE.keys = d.keys || [];
+  const el = document.getElementById("apiKeysList");
+  el.innerHTML = STATE.keys.length ? STATE.keys.map((k) => \`
+    <div class="p-3 rounded-xl bg-[#FAFAFA] border border-gray-200 flex items-center justify-between gap-3">
+      <div>
+        <div class="font-semibold text-gray-900">\${esc(k.name)}</div>
+        <div class="font-mono text-[11px] text-gray-500">\${esc(k.key_prefix)}••••••••</div>
+      </div>
+      <button type="button" onclick="revokeKey('\${esc(k.id)}')" class="px-2.5 py-1 rounded-lg bg-white hover:bg-rose-50 border border-gray-200 text-rose-600 text-[11px] font-medium">Revoke</button>
+    </div>\`).join("") : '<div class="text-gray-500">No active API keys yet.</div>';
+}
+window.revokeKey = async (id) => {
+  await fetch("/api/keys/" + encodeURIComponent(id), { method: "DELETE" });
+  showToast("API key revoked");
+  loadKeys();
+};
+document.getElementById("createKeyForm").onsubmit = async (e) => {
+  e.preventDefault();
+  const name = document.getElementById("newKeyName").value.trim();
+  if (!name) return;
+  const r = await fetch("/api/keys", {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ name })
+  });
+  const d = await r.json();
+  if (r.ok && d.api_key) {
+    document.getElementById("newKeyName").value = "";
+    document.getElementById("revealedKeyInput").value = d.api_key;
+    document.getElementById("newKeyReveal").classList.remove("hidden");
+    document.getElementById("curlSnippet").textContent = \`curl -H "Authorization: Bearer \${d.api_key}" \\\\\n  \${window.location.origin}/api/me\`;
+    showToast("API key minted");
+    loadKeys();
+  }
+};
+document.getElementById("copyNewKeyBtn").onclick = () => {
+  navigator.clipboard.writeText(document.getElementById("revealedKeyInput").value);
+  showToast("API key copied");
+};
+document.getElementById("copyCurlBtn").onclick = () => {
+  navigator.clipboard.writeText(document.getElementById("curlSnippet").textContent);
+  showToast("cURL command copied");
+};
+document.getElementById("printSummaryBtn").onclick = () => window.print();
+
+// Light Editorial 1080x1350 Workout Flex Card
+function renderFlexCard() {
+  const c = document.getElementById("flexCanvas");
+  const ctx = c.getContext("2d");
+  const W = 1080, H = 1350;
+  ctx.fillStyle = "#FFFFFF";
+  ctx.fillRect(0, 0, W, H);
+  ctx.fillStyle = "#FAFAFA";
+  ctx.fillRect(54, 54, W - 108, H - 108);
+  ctx.strokeStyle = "#E5E7EB";
+  ctx.lineWidth = 2;
+  ctx.strokeRect(54, 54, W - 108, H - 108);
+
+  // Brand mark
+  ctx.fillStyle = "#0F766E";
+  ctx.fillRect(102, 102, 74, 74);
+  ctx.fillStyle = "#FFFFFF";
+  ctx.font = "700 38px Inter, sans-serif";
+  ctx.fillText("प्र", 121, 152);
+
+  ctx.fillStyle = "#111827";
+  ctx.font = "800 44px Inter, sans-serif";
+  ctx.fillText("PRANA", 196, 142);
+  ctx.fillStyle = "#6B7280";
+  ctx.font = "600 21px JetBrains Mono, monospace";
+  ctx.fillText("MINIMAL INDIAN GYM & THALI OS", 196, 174);
+
+  // Readiness hero metric
+  ctx.fillStyle = "#0F766E";
+  ctx.font = "700 22px JetBrains Mono, monospace";
+  ctx.fillText("SARVAM PRISM READINESS", 102, 290);
+  ctx.fillStyle = "#111827";
+  ctx.font = "800 132px JetBrains Mono, monospace";
+  ctx.fillText(String(STATE.summary.readiness) + " / 100", 102, 430);
+
+  // 3 clean stat cards
+  const box = (x, y, w, h, label, val) => {
+    ctx.fillStyle = "#FFFFFF";
+    ctx.fillRect(x, y, w, h);
+    ctx.strokeStyle = "#E5E7EB";
+    ctx.lineWidth = 2;
+    ctx.strokeRect(x, y, w, h);
+    ctx.fillStyle = "#6B7280";
+    ctx.font = "600 21px Inter, sans-serif";
+    ctx.fillText(label, x + 32, y + 52);
+    ctx.fillStyle = "#0F766E";
+    ctx.font = "700 54px JetBrains Mono, monospace";
+    ctx.fillText(val, x + 32, y + 124);
+  };
+  box(102, 500, 418, 165, "DAILY PROTEIN", Math.round(STATE.summary.protein_g) + "g");
+  box(560, 500, 418, 165, "DAILY ENERGY", Math.round(STATE.summary.calories) + " kcal");
+  box(102, 700, 876, 165, "TOTAL LIFTED VOLUME", Math.round(STATE.summary.volume_kg).toLocaleString("en-IN") + " kg");
+
+  ctx.fillStyle = "#374151";
+  ctx.font = "700 21px JetBrains Mono, monospace";
+  ctx.fillText("10 LIVE SARVAM AI SERVICES · CLOUDFLARE D1", 102, 950);
+
+  ctx.fillStyle = "#6B7280";
+  ctx.font = "500 22px Inter, sans-serif";
+  ctx.fillText("Athlete: " + (STATE.user?.name || "Prana Athlete"), 102, 1020);
+  ctx.fillText("prana.ranjeetrdhumal.workers.dev", 102, 1235);
+}
+
+function openFlex() {
+  renderFlexCard();
+  document.getElementById("flexModal").classList.remove("hidden");
+}
+document.getElementById("openFlexBtn").onclick = openFlex;
+document.getElementById("mobileFlexBtn").onclick = openFlex;
+document.getElementById("closeFlexBtn").onclick = () => document.getElementById("flexModal").classList.add("hidden");
+document.getElementById("downloadFlexBtn").onclick = () => {
+  const a = document.createElement("a");
+  a.download = "prana-flex-card.png";
+  a.href = document.getElementById("flexCanvas").toDataURL("image/png");
+  a.click();
+};
+
+// Logout
+document.getElementById("logoutBtn").onclick = async () => {
+  await fetch("/api/auth/logout", { method: "POST" });
+  window.location.href = "/login";
+};
+
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("/sw.js").catch(() => {});
+}
+if (window.lucide) lucide.createIcons();
+loadMe();
 </script>
 </body>
 </html>`;
