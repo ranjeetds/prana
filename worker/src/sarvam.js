@@ -138,33 +138,29 @@ export async function embedTextTokenFactory(text, apiKey) {
 export async function scoreFitnessPrism(text, apiKey) {
   const payload = {
     model: "sarvam-prism",
-    state: text.slice(0, 6000),
-    questions: [
-      {
-        id: "injury_or_overtraining_risk",
+    state: { fitness_log: (text || "").slice(0, 6000) },
+    questions: {
+      injury_or_overtraining_risk: {
         type: "choice",
         instructions: "Does this log mention joint/muscle pain, poor recovery, extreme fatigue, or unsafe volume?",
         criteria: { yes: "Pain, strain, dizziness, or overtraining signs present", no: "Normal safe training or nutrition log" },
       },
-      {
-        id: "protein_deficit_or_junk_calories",
+      protein_deficit_or_junk_calories: {
         type: "choice",
         instructions: "Does this meal or label show low protein density, excess sugar, or ultra-processed junk calories?",
         criteria: { yes: "Low protein (<15g) with high carbs/sugar/oil", no: "Well-balanced protein or workout-only entry" },
       },
-      {
-        id: "medical_flag_needs_doctor",
+      medical_red_flag_in_report: {
         type: "choice",
-        instructions: "Does this blood test, prescription, or symptom indicate an abnormal medical marker requiring a doctor?",
-        criteria: { yes: "Abnormal lab values (high HbA1c, severe Vitamin D/B12 deficiency, chest pain)", no: "No urgent medical red flag" },
+        instructions: "Does this blood/lab report or note mention abnormal biomarkers (Vitamin D, B12, HbA1c, cholesterol, thyroid) needing attention?",
+        criteria: { yes: "Out-of-range medical biomarker or deficiency mentioned", no: "No lab report abnormalities mentioned" },
       },
-      {
-        id: "sustainable_progressive_overload",
+      progressive_overload_positive: {
         type: "choice",
         instructions: "Does this show healthy, structured fitness progress or disciplined nutrition?",
         criteria: { yes: "Clear sets/reps/effort or balanced high-protein Indian meal", no: "Unstructured, skipped, or unhealthy pattern" },
       },
-    ],
+    },
   };
   const resp = await fetch(`${API_BASE}/v2/systemone`, {
     method: "POST",
